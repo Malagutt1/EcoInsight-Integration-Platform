@@ -1,0 +1,991 @@
+/* ----------------------------
+   0) Reset / Base / Variáveis
+   ---------------------------- */
+   :root {
+    /* Paleta centralizada para facilitar manutenção */
+    /* Paleta centralizada */
+    --mabel: #FFC107;
+    /* amarelo vibrante principal */
+    --mabel-light: #FFE082;
+    /* amarelo suave */
+    --mabel-dark: #FF8F00;
+    /* amarelo queimado / laranja */
+    --mabel-shadow: #FFB300;
+    /* sombra cartoon leve */
+  
+    /* Cores de Componentes/Fundo/Texto */
+    --card: #FFFFFF;
+    --texto: #2A2A2A;
+    --fundo: #FFF9E6;
+    /* fundo amarelado suave (base para .filtros e .grafico) */
+    --texto-claro: #FFF3BD;
+  
+    /* Cores de Acentos */
+    --mabel-yellow: #e9ca1a;
+    --mabel-orange: #e49116;
+    --button-orange: #ffa826;
+    --accent-dark: #4a3422;
+    --accent-dark-hover: #F5D1A1;
+  
+    --azul: #2196F3;
+  
+    /* Transições */
+    --transicao-curta: 0.2s ease;
+    --transicao-media: 0.3s ease;
+    --transicao-longa: 0.5s ease;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    height: 100%;
+  }
+  
+  body {
+    margin-top: 10%;
+    background: url("../img/fundo_mabel.jpg") no-repeat center center fixed; /* Removendo o fundo linear */
+    background-size: cover; /* Garantir que a imagem de fundo cubra toda a tela */
+    position: relative;
+    overflow-x: hidden;
+    font-family: "Poppins", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+  
+  a {
+    text-decoration: none;
+  }
+  
+  
+  /* ----------------------------
+     1) Header / Navegação
+     ---------------------------- */
+  nav {
+    position: fixed;
+    top: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--mabel-orange);
+    padding: 10px 30px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    width: auto;
+  }
+  
+  /* Estrutura da lista de navegação mantida */
+  nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Links: mantive as propriedades e adicionei estilo de foco */
+  nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 20px;
+    background: transparent;
+    display: inline-block;
+    transition: all var(--transicao-media);
+    outline: none;
+  }
+  
+  /* Hover original mantido */
+  nav ul li a:hover {
+    background: linear-gradient(to bottom, #cc6d00, #d2bd00);
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Foco para teclado (adicional, sem remover nada) */
+  nav ul li a:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255, 170, 0, 0.5);
+    /* Aumentei a opacidade do focus */
+    transform: translateY(-2px);
+  }
+  
+  .DASHBOARDMABEL {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+    max-width: 100%;
+    /* Garante espaçamento abaixo do logo principal */
+  }
+  
+  /* Regra Global: Força a imagem a nunca ser maior que o contêiner */
+  .DASHBOARDMABEL img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    box-sizing: border-box;
+    margin: 0 auto;
+    /* Centraliza a imagem no contêiner DASHBOARDMABEL */
+  }
+  
+  /* ================================
+     NOVAS SEÇÕES SOBRE O MABEL
+  =================================== */
+  /* Bloco inicial explicativo do MABEL */
+  .info-mabel-extra {
+    width: 90%;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 40px 30px;
+    background: var(--fundo, #FFF9E6);
+    border-left: 12px solid var(--mabel, #FFC107);
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(2px);
+  }
+  
+  
+  .info-mabel-extra h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--mabel-dark, #FF8F00);
+    margin-bottom: 18px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  
+  
+  .info-mabel-extra p {
+    font-size: 1.15rem;
+    color: #4a3b1f;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    text-align: justify;
+  }
+  
+  
+  /* Hover sutil animado */
+  .info-mabel-extra:hover {
+    transform: translateY(-4px);
+    transition: 0.3s ease;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  }
+  
+  /* ----------------------------------------------------- */
+  
+  /* Seção com lista de recursos */
+  .recursos-mabel {
+    width: 100%;
+    background: #fff;
+    padding: 50px 20px;
+    margin-top: 40px;
+    border-radius: 12px;
+    border: 2px solid #FFC10777;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  }
+  
+  .recursos-mabel h2 {
+    font-size: 2rem;
+    text-align: center;
+    color: #d49a00;
+    margin-bottom: 25px;
+  }
+  
+  /* Lista */
+  .recursos-mabel ul {
+    list-style: none;
+    padding: 0;
+    max-width: 900px;
+    margin: auto;
+  }
+  
+  .recursos-mabel ul li {
+    font-size: 1.15rem;
+    background: #fff6c4;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border-left: 8px solid #FFC107;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+  }
+  
+  .recursos-mabel ul li:hover {
+    transform: translateX(5px);
+    background: #ffef9a;
+  }
+  
+  
+  
+  /* ----------------------------
+     3) Main / Conteúdo (sobre, botoes, cards)
+     ---------------------------- */
+  
+  .sobre {
+    background: linear-gradient(to top, var(--mabel-yellow), #ffecb0);
+    margin: 50px auto;
+    padding: 40px 35px;
+    max-width: 900px;
+    border-radius: 30px;
+    text-align: center;
+    border-left: 12px solid var(--mabel);
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.25),
+      inset 0 0 18px rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .sobre:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 14px 30px rgba(0, 0, 0, 0.32),
+      inset 0 0 22px rgba(255, 255, 255, 0.25);
+  }
+  
+  .sobre h1 {
+    font-size: 2.3rem;
+    margin-bottom: 25px;
+    color: var(--accent-dark);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  }
+  
+  .sobre p {
+    font-size: 1.17rem;
+    line-height: 1.75;
+    margin-bottom: 18px;
+    color: #3a2e1f;
+    text-align: justify;
+  }
+  
+  .sobre button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto 0;
+    padding: 14px 34px;
+    background: linear-gradient(135deg, var(--button-orange), var(--mabel-dark));
+    color: var(--accent-dark);
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow:
+      0 4px 10px rgba(0, 0, 0, 0.25),
+      0 0 0 2px var(--mabel-shadow);
+    transition: all 0.3s ease;
+  }
+  
+  .sobre button:hover {
+    background: var(--mabel);
+    transform: scale(1.07) translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+  }
+  
+  
+  
+  /* Foco acessível */
+  .sobre button:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 4px;
+  }
+  
+  /* Link dentro do botão */
+  .sobre button a {
+    color: inherit;
+    /* Herdando a cor do botão (melhor prática) */
+    text-decoration: none;
+    font-weight: inherit;
+    width: 100%;
+    height: 100%;
+    display: inline-block;
+    padding: 0;
+    /* Respeita padding do botão */
+  }
+  
+  
+  
+  /* BOTOES (seção de cards pequenos) */
+  .botoes {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 50px 0;
+    flex-wrap: wrap;
+    padding: 0 20px;
+    /* Adiciona padding lateral para telas pequenas */
+  }
+  
+  /* ----------------------------
+     4) Cards
+     ---------------------------- */
+  .card,
+  .card2 {
+    background-color: var(--mabel-yellow);
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform var(--transicao-media), box-shadow var(--transicao-media);
+    width: 280px;
+    overflow: hidden;
+    margin: 15px;
+    display: inline-block;
+    vertical-align: top;
+  }
+  
+  .card2 {
+    visibility: hidden;
+    width: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  }
+  
+  .card img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px 20px 0 0;
+    display: block;
+  }
+  
+  .card h2 {
+    padding: 15px 15px 5px 15px;
+    font-size: 1.2rem;
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+  
+  /* Descrição do card */
+  .card p {
+    padding: 0 15px 10px 15px;
+    font-size: 0.95rem;
+    color: var(--texto);
+    line-height: 1.4;
+  }
+  
+  /* Tag do card */
+  .card .tag {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 15px;
+    padding: 5px 12px;
+    background-color: var(--button-orange);
+    color: var(--accent-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 14px;
+    text-align: center;
+  }
+  
+  .card:hover .tag {
+    background-color: var(--mabel-dark);
+  }
+  
+  
+  
+  /* Link interno */
+  .card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  
+  /* Layout responsivo dos cards */
+  .botoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 50px 0;
+    padding: 0 20px;
+  }
+  
+  
+  /* ======================================================
+     5) FILTROS / INPUTS
+  ====================================================== */
+  .filtros {
+    background: var(--fundo);
+    width: 550px;
+    /* Aumentei a largura */
+    margin: 40px auto;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+  
+  .filtros label {
+    display: inline-block;
+    margin: 10px 8px 5px 8px;
+    font-weight: 600;
+    /* Aumentei o peso da fonte */
+    color: var(--texto);
+  }
+  
+  .filtros input[type="date"] {
+    background: #f7f7f7;
+    /* Cor de fundo mais clara */
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    color: #333;
+    margin: 5px;
+    cursor: pointer;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all var(--transicao-curta);
+  }
+  
+  .filtros input[type="date"]:hover {
+    background: #fff;
+  }
+  
+  .filtros input[type="date"]:focus {
+    outline: 2px solid var(--mabel);
+    box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.3);
+    /* Efeito focus mais amigável */
+  }
+  
+  .filtros button {
+    display: block;
+    margin: 20px auto 0 auto;
+    background: var(--mabel-dark);
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    transition: all var(--transicao-curta);
+  }
+  
+  .filtros button:hover {
+    background: var(--mabel);
+    color: var(--accent-dark);
+    transform: scale(1.05);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.28);
+  }
+  
+  /* ======================================================
+     6) DASHBOARD / GRÁFICOS
+  ====================================================== */
+  .dashboard {
+    width: 90%;
+    max-width: 1400px;
+    /* Definido um limite superior */
+    margin: 60px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    /* Aumentei o minmax para telas grandes */
+    gap: 40px;
+    padding: 0 20px;
+  }
+  
+  .graficos_card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 25px;
+    border: 3px solid var(--mabel-light);
+    box-shadow: 0 8px 0 var(--mabel-shadow);
+    transition: all var(--transicao-curta);
+  }
+  
+  .graficos_card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 0 var(--mabel-dark);
+  }
+  
+  .graficos_card h2 {
+    text-align: center;
+    color: var(--mabel-dark);
+    font-size: 1.6rem;
+    margin-bottom: 18px;
+  }
+  
+  .grafico {
+    background: var(--fundo);
+    border-radius: 16px;
+    padding: 16px;
+    height: 360px;
+    border: 2px solid var(--mabel-light);
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.12);
+  }
+  .full-span-card {
+    grid-column: 1 / -1;
+  }
+.ninho-min-max-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap, 40px); /* Usa o gap do dashboard para alinhamento */
+}
+
+/* Ajustes visuais para os cards dentro do grupo */
+.ninho-min-max-group .graficos_card {
+    height: 100%; 
+    padding: 15px 20px; /* Padding ajustado para dados */
+}
+
+/* Esconde a área de gráfico (que não é usada, agora é display de dado) */
+.ninho-min-max-group .grafico {
+    display: none;
+}
+
+/* Container interno para alinhar ícone e texto */
+.card-content-data {
+    display: flex;
+    align-items: center;
+    min-height: 120px; /* Altura mínima para o bloco ficar visível */
+    gap: 15px;
+}
+.data-text-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Ícone de Destaque */
+.ni-icon {
+    font-size: 3.2rem; 
+    color: var(--mabel-dark); /* Cor de destaque do seu projeto */
+    flex-shrink: 0;
+    opacity: 0.85; 
+}
+
+/* Título do Card (Menor e alinhado à esquerda) */
+.ninho-min-max-group .graficos_card h2 {
+    font-size: 1.0rem; 
+    text-align: left;
+    margin-bottom: 4px;
+    color: var(--mabel-dark);
+    font-weight: 500;
+}
+
+/* Valor em Destaque (o dado que será atualizado via JS) */
+.ninho-data-value {
+    font-size: 2.2rem; /* Valor grande e em destaque */
+    font-weight: 700;
+    color: var(--mabel-darker, #000); 
+    line-height: 1.1; 
+}
+    
+  /* ======================================================
+     7) BOTÕES GERAIS (.btn)
+  ====================================================== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    margin: 25px auto 0;
+    padding: 12px 28px;
+  
+    background-color: var(--button-orange);
+    color: var(--accent-dark);
+  
+    font-size: 1rem;
+    font-weight: bold;
+  
+    border: none;
+    border-radius: 12px;
+    text-decoration: none;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 3px 6px rgba(0, 0, 0, 0.22),
+      0 0 0 2px var(--mabel-shadow);
+  
+    transition:
+      background-color var(--transicao-media),
+      transform var(--transicao-media),
+      box-shadow var(--transicao-media),
+      color var(--transicao-media);
+  }
+  
+  .btn:hover {
+    background-color: var(--mabel-dark);
+    color: var(--accent-dark-hover);
+    /* #F7E8B0 */
+    transform: scale(1.05);
+    box-shadow:
+      0 4px 10px rgba(0, 0, 0, 0.28),
+      0 0 0 2px var(--mabel);
+  }
+  
+  .btn:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 4px;
+  }
+  
+  
+  /* ======================================================
+     8) FOOTER (Estrutura Padronizada com Cores MABEL)
+  ====================================================== */
+  .rodape {
+    background: var(--mabel-dark);
+    color: #fff;
+    text-align: center;
+    padding: 60px 40px 30px;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    box-shadow: 0 -8px 0 var(--mabel-shadow);
+    position: relative;
+    z-index: 10;
+  }
+  
+  .rodape-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  
+  .rodape-esquerda {
+    flex: 1;
+    min-width: 300px;
+  }
+  
+  .if {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+  }
+  
+  .titulo-ifsc {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  
+  .logo-footer {
+    height: 50px;
+    margin-bottom: 0;
+  }
+  
+  .emails {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .emails li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--texto-claro);
+  }
+  
+  .emails img {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .rodape-divisor {
+    width: 2px;
+    background: var(--mabel-light);
+    height: 140px;
+    border-radius: 50px;
+    align-self: center;
+  }
+  
+  .rodape-direita {
+    flex: 1;
+    min-width: 300px;
+  }
+  
+  .titulo-projeto {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+  }
+  
+  .links-rodape {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  
+  .links-rodape a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity var(--transicao-media);
+  }
+  
+  .links-rodape a:hover {
+    opacity: 0.8;
+    color: var(--mabel);
+    /* Leve toque de cor no hover */
+  }
+  
+  .links-rodape img {
+    width: 40px;
+    height: auto;
+  }
+  
+  .linha-final {
+    border: none;
+    height: 2px;
+    background: var(--mabel);
+    margin: 20px 0;
+  }
+  
+  .copy {
+    font-size: 0.9rem;
+    color: var(--texto-claro);
+  }
+  
+  /* ======================================================
+     9) OVERLAY DE TRANSIÇÃO
+  ====================================================== */
+  #transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background: var(--mabel);
+    clip-path: circle(0% at 50% 50%);
+    transition: clip-path 1s cubic-bezier(0.77, 0, 0.175, 1);
+    /* Curva de transição mais dinâmica */
+    z-index: 10000;
+  }
+  
+  /* ----------------------------
+     10) Responsividade Otimizada
+     ---------------------------- */
+  
+  /* === Telas Grandes/Desktop (1200px) === */
+  @media (max-width: 1200px) {
+    nav ul {
+      gap: 20px;
+    }
+  }
+  
+  /* === Telas Médias/Tablet (992px) === */
+  @media (max-width: 992px) {
+    .inicialFundo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      flex-direction: column;
+      padding-bottom: 60px;
+    }
+  
+    nav {
+      padding: 10px 16px;
+    }
+  
+    nav ul {
+      gap: 10px;
+    }
+  
+    nav ul li a {
+      padding: 8px 14px;
+      font-size: 0.95rem;
+    }
+  
+    .dashboard {
+      grid-template-columns: 1fr;
+      width: 95%;
+      gap: 20px;
+    }
+  
+    .graficos-row {
+      flex-direction: column;
+      /* Empilha todos os gráficos verticalmente */
+      gap: 20px;
+    }
+  
+    .graficos_card {
+      flex: 1 1 100%;
+      /* Ocupa a largura total */
+      max-width: 100%;
+      padding: 25px 20px;
+      /* Ajusta o padding do card para dar respiro */
+    }
+  
+    /* ALTURA DO GRÁFICO: Reduz a altura da área do gráfico */
+    .grafico {
+      height: 380px;
+      /* Altura padrão para tablets/mobile */
+    }
+  
+    /* Filtros: Ocupa mais largura em tablets */
+    .filtros {
+      width: 90%;
+      max-width: 500px;
+    }
+  
+    /* Footer: Responsividade do Divisor */
+    .rodape-divisor {
+      width: 100%;
+      height: 2px;
+      margin: 20px 0;
+    }
+  
+    .rodape-container {
+      padding: 0 10px;
+    }
+  }
+  
+  /* === Telas Pequenas/Mobile (768px) === */
+  /* === Telas Pequenas/Mobile (768px) === */
+  @media (max-width: 768px) {
+  
+    /* CORREÇÃO DASHBOARDMABEL: Garante que o contêiner não crie overflow */
+    .DASHBOARDMABEL {
+      padding: 0 10px;
+    }
+  
+    .inicialFundo {
+      /* padding-top: 120px; */
+      height: auto;
+    }
+  
+    /* Navegação */
+    nav {
+      padding: 8px 12px;
+    }
+  
+    nav ul {
+      gap: 6px;
+    }
+  
+    nav ul li a {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+  
+    /* Seção Sobre (Mantido) */
+    .sobre {
+      margin: 30px 15px;
+      padding: 20px;
+    }
+  
+    /* Cards (Mantido) */
+    .botoes {
+      gap: 20px;
+      padding: 0 10px;
+    }
+  
+    .card {
+      width: 90%;
+      max-width: 350px;
+    }
+  
+    /* Filtros (Otimizado) */
+    .filtros {
+      padding: 20px 15px;
+      flex-direction: column;
+      /* Empilha inputs e botão */
+      align-items: stretch;
+    }
+  
+    .filtros input[type="date"] {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+    }
+  
+    /* 💧 CORREÇÃO GRÁFICOS: Força 95% e centraliza */
+    .dashboard {
+      /* Garante que o container principal ocupe a largura da tela */
+      width: 100%;
+      padding: 0 10px;
+      /* Padding leve para o dashboard */
+      /* Flexbox adjustments for stacking */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* Centraliza o conteúdo (cards) */
+      gap: 20px;
+    }
+  
+    .graficos-row {
+      flex-direction: column;
+      width: 100%;
+      /* Ocupa a largura total do dashboard */
+    }
+  
+    .graficos_card {
+      width: 95%;
+      /* 95% da largura do graficos-row (que é 100% do dashboard) */
+      max-width: 95%;
+      margin: 0 auto;
+      /* ESSENCIAL: Centraliza o card */
+      flex: 1 1 95%;
+    }
+  
+    .grafico {
+      height: 300px;
+    }
+  
+    /* Footer: Empilha colunas e ajusta alinhamento */
+    .rodape {
+      padding: 40px 20px;
+    }
+  
+    .rodape-container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+  
+    .rodape-esquerda {
+      min-width: unset;
+      width: 100%;
+    }
+  
+    .if {
+      justify-content: center;
+    }
+  
+    .emails li {
+      justify-content: center;
+    }
+  
+    .links-rodape {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }

@@ -1,0 +1,48 @@
+# =========================
+# 🔐 Configurações sensíveis
+# =========================
+
+# Arquivo com credenciais reais (NÃO versionar)
+conecta_bd.php
+
+# Permitir versão de exemplo
+!conecta_bd.exp.php
+
+
+# =========================
+# 🧪 Logs e temporários
+# =========================
+
+*.log
+*.tmp
+*.cache
+
+
+# =========================
+# 🗃️ Backup / dumps locais
+# =========================
+
+*.sql
+*.zip
+*.rar
+*.7z
+
+
+# =========================
+# 🖥️ Sistema operacional
+# =========================
+
+Thumbs.db
+desktop.ini
+.DS_Store
+
+
+# =========================
+# 🧰 IDEs / Editores
+# =========================
+
+.vscode/
+.idea/
+
+*.swp
+*.swo
