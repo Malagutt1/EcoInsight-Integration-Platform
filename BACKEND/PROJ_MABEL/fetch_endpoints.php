@@ -14,7 +14,7 @@ $defaultFim    = '2025-08-07';
 // Valores do formulário
 $dataInicio = $_GET['dataInicio'] ?? $defaultInicio;
 $dataFim    = $_GET['dataFim'] ?? $defaultFim;
-$baseUrl    = rtrim($_GET['baseUrl'] ?? 'http://localhost/Plataforma_PTQA-MABEL/backend/PROJ_MABEL', '/');
+$baseUrl    = rtrim($_GET['baseUrl'] ?? 'http://localhost/EcoInsight-Integration-Platform/backend/PROJ_MABEL', '/');
 $method     = $_GET['method'] ?? 'auto'; // 'auto'|'cli'|'http'
 $filesParam = $_GET['files'] ?? []; // array de arquivos selecionados
 $aggregate  = isset($_GET['aggregate']) && $_GET['aggregate'] === '1';

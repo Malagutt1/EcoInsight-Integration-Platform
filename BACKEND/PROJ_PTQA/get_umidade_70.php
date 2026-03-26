@@ -18,11 +18,16 @@ try {
         exit;
     }
 
-    $sql = "SELECT dataleitura, horaleitura, umidade
+    $sql = "SELECT dataleitura, horaleitura, 
+            CASE 
+                WHEN umidade > 100 THEN 100
+                WHEN umidade < 0 THEN 0
+                ELSE umidade
+                END AS umidade
             FROM LEITURAPTQA
             WHERE dataleitura BETWEEN :dataInicio AND :dataFim
-              AND umidade > 70
-            ORDER BY umidade DESC";
+                AND umidade > 70
+            ORDER BY umidade DESC;";
 
     $stmt = $conn->prepare($sql);
     $stmt->bindParam(':dataInicio', $dataInicio);

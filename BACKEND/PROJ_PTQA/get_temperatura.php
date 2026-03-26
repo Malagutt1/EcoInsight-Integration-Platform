@@ -25,6 +25,7 @@ try {
                     temperatura
                   FROM LEITURAPTQA
                   WHERE dataleitura BETWEEN :dataInicio AND :dataFim
+                  AND temperatura BETWEEN 0 AND 60
                   ORDER BY dataleitura ASC, horaleitura ASC';
 
     $stmt = $conn->prepare($sqlSeries);
@@ -49,7 +50,8 @@ try {
                     MAX(temperatura) AS temp_max,
                     MIN(temperatura) AS temp_min
                  FROM LEITURAPTQA
-                 WHERE dataleitura BETWEEN :dataInicio AND :dataFim';
+                 WHERE dataleitura BETWEEN :dataInicio AND :dataFim
+                 AND temperatura BETWEEN 0 AND 60;';
 
     $stmtStats = $conn->prepare($sqlStats);
     $stmtStats->bindParam(':dataInicio', $dataInicio);

@@ -46,6 +46,7 @@ body {
 /* Barra de navegação fixa, centralizada e acima de todo o conteúdo */
 nav {
   position: fixed;
+  top: 20px;
   top: 03%;
   /* Fixando no topo */
   left: 50%;
@@ -175,10 +176,16 @@ nav ul li a:hover {
   margin-top: 5%;
 }
 
+.Dashboard img {
+  max-width: 100%;
+  height: auto;
+}
+
 /* FILTROS (gráficos) */
 .filtros {
   background: linear-gradient(#14b3d6, #0ea2c0);
-  width: 620px;
+  width: 95%; /* Ocupa a largura disponível */
+  max-width: 620px; /* Limite máximo para não ficar largo demais em telas grandes */
   margin: 40px auto;
   padding: 28px 35px;
   border-radius: 22px;
@@ -192,9 +199,9 @@ nav ul li a:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 25px;
-  flex-wrap: wrap;
-  margin: 14px 0;
+  gap: 15px; /* Reduzi o gap para caber melhor */
+  flex-wrap: wrap; /* Permite quebrar de forma organizada em telas pequenas */
+  margin: 10px 0;
 }
 
 /* ====== LABELS ====== */
@@ -212,7 +219,8 @@ nav ul li a:hover {
   border-radius: 12px;
   padding: 10px 14px;
   font-size: 14px;
-  width: 180px;
+  width: 180px; /* Reduzi levemente a largura base */
+  min-width: 140px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
@@ -560,16 +568,85 @@ nav ul li a:hover {
   color: #fff;
 }
 
+.acesso-rapido {
+    width: 100%;
+    max-width: 1200px;
+    margin: -20px auto 40px;
+    padding: 0 20px;
+    z-index: 5;
+}
+
+.cards-navegacao {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.card-nav {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(17, 163, 207, 0.25);
+    border-radius: 14px;
+    padding: 14px 22px;
+    text-decoration: none;
+    color: #004a6c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 150px;
+
+    /* UX melhor */
+    cursor: pointer;
+
+    /* animação suave */
+    transition: all 0.25s ease;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Ícone */
+.card-nav i {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+    color: #11a3cf;
+}
+
+/* Título */
+.card-nav span {
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+/* Subtexto */
+.card-nav small {
+    font-size: 0.68rem;
+    color: #666;
+}
+
+/* Hover (todos iguais, sem mudar cor base) */
+.card-nav:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    border-color: #11a3cf;
+}
+
+/* Ativo (mantém padrão visual, só destaca levemente) */
+.card-nav.active {
+    border: 1.5px solid #11a3cf;
+    box-shadow: 0 6px 16px rgba(17, 163, 207, 0.2);
+}
+
+/* Efeito ao clicar */
+.card-nav:active {
+    transform: scale(0.98);
+}
+
 /* Responsividade (regras originais) */
 @media (max-width: 1200px) {
-  .logo_if {
-    padding: 9px 14px;
-  }
-
   nav {
     padding: 10px 22px;
   }
-
   nav ul {
     gap: 20px;
   }
@@ -579,50 +656,37 @@ nav ul li a:hover {
   .inicialFundo {
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 18px;
+    justify-content: flex-start; /* Mantém no topo, mas flexível */
+    padding: 80px 18px 60px 18px; /* Dá espaço para a Nav não encostar nos filtros */
     flex-direction: column;
-    padding-bottom: 60px;
   }
 
-  .logo_if {
-    position: static;
-    margin: 0 0 10px 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-  }
-
-  nav {
-    width: auto;
-    max-width: 100%;
-    padding: 10px 16px;
+nav {
+    width: auto; 
+    max-width: 90vw; /* Impede de vazar da tela se ficar muito estreito */
+    padding: 10px 20px;
   }
 
   nav ul {
-    gap: 10px;
+    gap: 15px;
   }
 
   nav ul li a {
     padding: 8px 14px;
+    font-size: 0.95rem;
   }
 
   .inicialFundo::before {
     display: none;
   }
 
-  .cards {
-    margin-top: 0;
-  }
-
+  /* FORÇA 1 coluna no grid principal, vencendo o !important do CSS base */
   .charts-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important; 
   }
 
   .media-max {
-    grid-template-columns: repeat(2, 1fr);
-    /* 2 por linha em tablet */
+    grid-template-columns: repeat(2, 1fr); /* 2 por linha em tablet */
   }
 
   .full-width {
@@ -631,37 +695,26 @@ nav ul li a:hover {
 }
 
 @media (max-width: 768px) {
-  .media-max {
-    grid-template-columns: 1fr 1fr;
-  }
-
-
-  .charts-grid,
   .info-grid {
     grid-template-columns: 1fr;
   }
 
   .inicialFundo {
-    padding: 14px;
-    gap: 10px;
+    padding-top: 70px; /* Espaço para a navbar no celular */
     padding-bottom: 40px;
   }
 
-  .logo_if {
-    padding: 8px 10px;
-  }
-
   nav {
-    padding: 8px 12px;
+    padding: 10px 18px;
   }
 
   nav ul {
-    gap: 6px;
+    gap: 12px;
   }
 
   nav ul li a {
-    padding: 6px 10px;
-    font-size: 0.85rem;
+    font-size: rem;
+    padding: 8px 14px;
   }
 
   /* Footer: Empilha colunas e ajusta alinhamento */
@@ -681,6 +734,11 @@ nav ul li a:hover {
     width: 100%;
   }
 
+  /* Esconde a linha vertical separadora no mobile, senão buga a coluna */
+  .rodape-divisor {
+    display: none; 
+  }
+
   .if {
     justify-content: center;
   }
@@ -691,11 +749,13 @@ nav ul li a:hover {
 
   .links-rodape {
     flex-direction: column;
-    gap: 10px;
+    gap: 15px;
+    margin-top: 10px;
   }
 }
 
 @media (max-width: 520px) {
+  /* No celular pequeno, cards menores (temperatura, etc) ficam 1 por linha */
   .media-max {
     grid-template-columns: 1fr;
   }
@@ -708,36 +768,59 @@ nav ul li a:hover {
     font-size: 30px;
     margin-right: 12px;
   }
+
+  .filtros .linha {
+    flex-direction: column; /* Empilha os inputs do filtro no celular */
+    gap: 15px;
+  }
+
+  .filtros input[type="date"],
+  .filtros input[type="number"] {
+    width: 100%; /* Inputs ocupam largura total do card de filtros */
+  }
 }
 
 @media (max-width: 480px) {
-  .logo_if {
-    padding: 6px 8px;
-    border-radius: 999px;
-  }
-
-  .logo_if img {
-    height: 34px;
+nav {
+    padding: 6px 12px;
+    top: 2%; /* Sobe a ilha um pouquinho no celular para dar mais espaço de tela */
   }
 
   nav ul {
-    gap: 4px;
+    gap: 5px;
   }
 
   nav ul li a {
     padding: 6px 8px;
-    font-size: 0.8rem;
+    font-size: 0.75rem; 
   }
 
-  .cards_header h2 {
-    font-size: 1.8rem;
+  .justification-container {
+    padding: 25px 15px; /* Reduz padding do bloco azul de texto no mobile */
   }
 
-  .cards_header p {
-    font-size: 0.95rem;
+  .justification-container h3 {
+    font-size: 1.4rem;
   }
 
   .copy {
     font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .filtros .linha {
+    flex-direction: column; /* Empilha labels e inputs */
+    gap: 10px;
+  }
+  
+  .filtros input[type="date"],
+  .filtros input[type="number"] {
+    width: 100%; /* Ocupa a largura toda do container pai no mobile */
+  }
+
+  .Dashboard img {
+    max-width: 90%; /* Garante que o letreiro não suma da tela */
+    height: auto;
   }
 }

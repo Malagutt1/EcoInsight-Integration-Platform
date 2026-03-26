@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficina de Integração - PTQA</title>
+    <link rel="stylesheet" href="../../ASSETS/CSS/styleptqa.css">
+    <link rel="stylesheet" href="../../ASSETS/CSS/styleptqa-extra.css">
+    <link rel="icon" type="image/png" href="../../ASSETS/IMG/icone_navegador_ptqa.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <section class="inicialFundo">
+        <div id="transition-overlay"></div>
+
+        <div class="nav-container">
+            <nav class="nav-global">
+                <ul>
+                    <li><a href="../../">HOME</a></li>
+                    <li><a href="../../MABEL/">MABEL</a></li>
+                    <li><a href="../">PTQA</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-local">
+                <ul>
+                    <li><a href="./">OFICINA</a></li>
+                    <li><a href="../PROJETOS/">PROJETO</a></li>
+                    <li><a href="../AUTORES/">AUTORES</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="topo-centralizado" style="padding-top: 20px;">
+            <header class="oficina-header fade-in">
+                <div class="header-overlay">
+                    <h1>Oficina de Integração III</h1>
+                    <p>Sustentabilidade • IFSC Chapecó 2024/1</p>
+                </div>
+            </header>
+
+            <main class="oficina-content fade-in" style="max-width: 1000px;">
+                <article>
+                    <h2><i class="fas fa-university"></i> Sobre a Matéria</h2>
+                    <p>
+                        A Oficina de Integração é uma matéria que une professores de diferentes áreas do conhecimento,
+                        unidos em uma única matéria para produzir projetos práticos e teóricos direcionados a um tema
+                        específico em conjunto com os alunos, com um objetivo geral de compreender as múltiplas relações
+                        entre as diferentes áreas do conhecimento por meio de atividades teóricas e práticas.
+                    </p>
+                </article>
+
+                <article>
+                    <h2><i class="fas fa-microscope"></i> Metodologia</h2>
+                    <p>
+                        As metodologias de abordagem são construídas conjuntamente pelos professores, alterando-se em
+                        cada semestre de acordo com o grupo responsável pela Oficina de Integração. O fio condutor de
+                        todo o planejamento é o Núcleo Temático Cultura, Ciência e Sociedade, a partir do qual são
+                        definidas temáticas em cada semestre.
+                    </p>
+                </article>
+
+                <article>
+                    <h2><i class="fas fa-graduation-cap"></i> Avaliação de Aprendizagem</h2>
+                    <p>
+                        Para dar conta dos seis momentos são utilizadas diferentes estratégias metodológicas e de
+                        avaliação, com aulas expositivas e dialogadas, trabalhos em grupo, pesquisas, debates,
+                        dramatização, palestras, projetos de trabalho, leituras orientadas, elaboração de sínteses
+                        individuais e coletivas, saídas de campo e visitas de estudo, aulas práticas e experimentais,
+                        visualização e produção de documentários e filmes, entre outras.
+                    </p>
+                    <p>
+                        A avaliação será realizada por meio da participação dos alunos nas atividades, apresentação de
+                        relatórios das visitas técnicas, pontualidade na entrega e na apresentação, apresentação da
+                        síntese final dos grupos no centro de eventos ou outro espaço da cidade e presença nas
+                        apresentações das demais Oficinas.
+                    </p>
+                </article>
+            </main>
+        </div>
+    </section>
+
+    <footer class="rodape fade-in">
+        <div class="rodape-container">
+            <div class="rodape-esquerda">
+                <div class="if">
+                    <img src="../../ASSETS/IMG/IFSC LOGO.png" alt="Logo IFSC" class="logo-footer">
+                    <p class="titulo-ifsc">
+                        Instituto Federal de Santa Catarina<br>
+                        Câmpus Chapecó — 2026.1
+                    </p>
+                </div>
+            </div>
+
+            <div class="rodape-divisor"></div>
+
+            <div class="rodape-direita">
+                <p class="titulo-projeto">
+                    Plataforma de Monitoramento PTQA<br>
+                    Desenvolvido na disciplina <strong>Oficina de Integração 3</strong><br>
+                    IFSC - Câmpus Chapecó • 2026.1
+                </p>
+
+                <div class="links-rodape">
+                    <a href="https://github.com/Malagutt1/EcoInsight-Integration-Platform" class="repo" target="_blank">
+                        <img src="../../ASSETS/IMG/git.png" alt="GitHub"> Repositório
+                    </a>
+                    <a href="http://apexcharts.com/" class="api" target="_blank">
+                        <img src="../../ASSETS/IMG/apexchart.png" alt="Biblioteca"> ApexCharts
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="linha-final">
+
+        <p class="copy">
+            © 2026 — IFSC Câmpus Chapecó · Conteúdo original <strong>Equipe PETECA 2024/1</strong>
+        </p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+        });
+    </script>
+</body>
+
+</html>

@@ -52,6 +52,31 @@
 
         </div> <!-- fim topo-centralizado -->
 
+        <section class="acesso-rapido fade-in">
+            <div class="cards-navegacao">
+                
+                <a href="OFICINA/" class="card-nav active">
+                    <i class="fas fa-book"></i>
+                    <span>Oficina</span>
+                    <small>Documentação e Materiais</small>
+                </a>
+
+                <a href="PROJETOS/" class="card-nav">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Sobre o projeto</span>
+                    <small>Sistemas Integrados</small>
+                </a>
+
+                <a href="AUTORES/" class="card-nav">
+                    <i class="fas fa-users"></i>
+                    <span>Autores</span>
+                    <small>Equipe e Créditos</small>
+                </a>
+
+                
+            </div>
+        </section>
+
         <section class="dashboard-wrapper">
 
             <!-- ============================
@@ -87,26 +112,13 @@
 
                 <div class="graficos_card fade-in">
                     <div class="card-content-data">
-                        <i class="fas fa-thermometer-full ni-icon"></i>
+                        <i class="fas fa-tachometer-alt ni-icon"></i>
                         <div class="data-text-area">
                             <h2 class="tooltip"
-                                data-tooltip="Maior valor de temperatura registrado no período. Picos altos podem indicar desconforto térmico ou risco para equipamentos.">
-                                TEMPERATURA MÁXIMA
+                                data-tooltip="Pressão atmosférica mais baixa registrada no período analisado. Valores baixos podem indicar mudanças climáticas ou instabilidade.">
+                                PRESSÃO MÍNIMA
                             </h2>
-                            <p id="estat_temp_max">-- °C</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="graficos_card fade-in">
-                    <div class="card-content-data">
-                        <i class="fas fa-thermometer-half ni-icon"></i>
-                        <div class="data-text-area">
-                            <h2 class="tooltip"
-                                data-tooltip="Temperatura média calculada com base em todas as medições do período. Representa a sensação térmica geral do ambiente.">
-                                TEMPERATURA MÉDIA
-                            </h2>
-                            <p id="estat_temp_media">-- °C</p>
+                            <p id="min_pressao">-- hPa</p>
                         </div>
                     </div>
                 </div>
@@ -126,13 +138,26 @@
 
                 <div class="graficos_card fade-in">
                     <div class="card-content-data">
-                        <i class="fas fa-tachometer-alt ni-icon"></i>
+                        <i class="fas fa-thermometer-half ni-icon"></i>
                         <div class="data-text-area">
                             <h2 class="tooltip"
-                                data-tooltip="Pressão atmosférica mais baixa registrada no período analisado. Valores baixos podem indicar mudanças climáticas ou instabilidade.">
-                                PRESSÃO MÍNIMA
+                                data-tooltip="Temperatura média calculada com base em todas as medições do período. Representa a sensação térmica geral do ambiente.">
+                                TEMPERATURA MÉDIA
                             </h2>
-                            <p id="min_pressao">-- hPa</p>
+                            <p id="estat_temp_media">-- °C</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <div class="card-content-data">
+                        <i class="fas fa-thermometer-full ni-icon"></i>
+                        <div class="data-text-area">
+                            <h2 class="tooltip"
+                                data-tooltip="Maior valor de temperatura registrado no período. Picos altos podem indicar desconforto térmico ou risco para equipamentos.">
+                                TEMPERATURA MÁXIMA
+                            </h2>
+                            <p id="estat_temp_max">-- °C</p>
                         </div>
                     </div>
                 </div>
@@ -309,15 +334,9 @@
 
                     <p class="titulo-ifsc">
                         Instituto Federal de Santa Catarina<br>
-                        Câmpus Chapecó — Protótipo 2025
+                        Câmpus Chapecó — 2026.1
                     </p>
                 </div>
-
-                <ul class="emails">
-                    <li><img src="../ASSETS/IMG/email.png" alt="E-mail"> kaua.mm2008@aluno.ifsc.edu.br</li>
-                    <li><img src="../ASSETS/IMG/email.png" alt="E-mail"> david.js2007@aluno.ifsc.edu.br</li>
-                    <li><img src="../ASSETS/IMG/email.png" alt="E-mail"> davie2008@aluno.ifsc.edu.br</li>
-                </ul>
             </div>
 
             <!-- Linha divisória -->
@@ -327,15 +346,16 @@
             <div class="rodape-direita">
                 <p class="titulo-projeto">
                     Portal de Integração MABEL & PTQA<br>
-                    Desenvolvido por estudantes do IFSC Câmpus Chapecó
+                    Desenvolvido na disciplina <strong>Oficina de Integração 3</strong><br>
+                    IFSC - Câmpus Chapecó • 2026.1
                 </p>
 
                 <div class="links-rodape">
-                    <a href="https://github.com/Malagutt1/2025-2-KAUA_MALAGUTTI-PROG4" class="repo" target="_blank">
+                    <a href="https://github.com/Malagutt1/EcoInsight-Integration-Platform" class="repo" target="_blank">
                         <img src="../ASSETS/IMG/git.png" alt="GitHub"> Repositório
                     </a>
                     <a href="http://apexcharts.com/" class="api" target="_blank">
-                        <img src="../ASSETS/IMG/apexchart.png" alt="APIs"> APIs
+                        <img src="../ASSETS/IMG/apexchart.png" alt="Biblioteca"> Biblioteca de Gráficos
                     </a>
                 </div>
             </div>
@@ -344,12 +364,12 @@
         <hr class="linha-final">
 
         <p class="copy">
-            © 2025 — Instituto Federal de Santa Catarina — Câmpus Chapecó · Projeto Integrador
+            © 2026 — Instituto Federal de Santa Catarina — Câmpus Chapecó · Oficina de Integração 3
         </p>
     </footer>
 
     <script src="ptqa.js"></script>
-    <script type="module" src="../API/PTQA/main.js"></script>
+    <script type="module" src="../MODULES/PTQA/main.js"></script>
 
 </body>
 
