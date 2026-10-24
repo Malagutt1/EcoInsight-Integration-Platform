@@ -1,110 +1,114 @@
 import { BASE_PTQA } from "../config.js";
 const base = BASE_PTQA;
-//const base = "../../JSON/";
+
 let chart_alerta_co2 = null;
-
-// ===============================
-// UTIL → calcular diferença entre duas datas
-// ===============================
-function calcularDiferencaEmDias(dataInicio, dataFim) {
-    const inicio = new Date(dataInicio);
-    const fim = new Date(dataFim);
-    const diff = Math.abs(fim - inicio);
-    return Math.ceil(diff / (1000 * 60 * 60 * 24));
-}
-
-// ===============================
-// UTIL → downsample (mantém 1 data a cada X dias)
-// ===============================
-function downsampleDatas(lista, intervaloDias) {
-    const resultado = [];
-    let ultima = null;
-
-    lista.forEach(str => {
-        const atual = new Date(str);
-
-        if (!ultima) {
-            resultado.push(str);
-            ultima = atual;
-        } else {
-            const diff = Math.floor((atual - ultima) / (1000 * 3600 * 24));
-            if (diff >= intervaloDias) {
-                resultado.push(str);
-                ultima = atual;
-            }
-        }
-    });
-
-    return resultado;
-}
 
 async function atualizarGraficoAlertaCO2(inicio, fim) {
     try {
-        
-        // modo servidor
+        const valorCampo = document.getElementById("limiteLeituras").value.trim();
+        const limite = valorCampo === "" ? 50 : parseInt(valorCampo);
+
+        // Pega o tipo e garante que se não for fixo/movel, trate como 'ambos'
+        let tipo = document.getElementById("tipoEquipamento").value;
+        if (!tipo || tipo === "") {
+            tipo = "ambos";
+        }
+
         const res = await axios.get(base + "get_eco2_alerta.php", {
-            params: { dataInicio: inicio, dataFim: fim }
-        });
-        const data = res.data;
-       
-
-        /* const res = await axios.get(base + "get_eco2_alerta."); */
-        let dados = res.data.series;
-
-        if (!dados || dados.length === 0) {
-            console.warn("Nenhum registro de CO₂ acima de 1000 ppm no período.");
-            return;
-        }
-
-        // 🔥 FILTRAR PELO INTERVALO DE DATAS (FUNCIONA MESMO COM MUITOS REGISTROS)
-        dados = dados.filter(item => {
-            const dataItem = new Date(item.dataleitura);
-            const dataInicioV = new Date(inicio);
-            const dataFimV = new Date(fim);
-
-            return dataItem >= dataInicioV && dataItem <= dataFimV;
-        });
-
-        if (dados.length === 0) {
-            console.warn("Sem registros neste período.");
-            return;
-        }
-
-        // 🔥 AGRUPAR POR DATA E PEGAR O MAIOR CO2 DE CADA DIA
-        const agrupado = {};
-
-        dados.forEach(item => {
-            if (!agrupado[item.dataleitura]) {
-                agrupado[item.dataleitura] = item.eco2;
-            } else {
-                if (item.eco2 > agrupado[item.dataleitura]) {
-                    agrupado[item.dataleitura] = item.eco2;
-                }
+            params: {
+                dataInicio: inicio,
+                dataFim: fim,
+                limite: limite,
+                tipo: tipo
             }
         });
 
-        // 🔥 MONTAR LISTA DE DATAS ORDENADAS
-        let datas = Object.keys(agrupado).sort();
+        const data = res.data;
 
-        // ==================================
-        // 🔥 APLICAR DOWNSAMPLING SE > 60 DIAS
-        // ==================================
-        const diff = calcularDiferencaEmDias(inicio, fim);
-        const intervalo = diff > 60 ? 5 : 1;
+        let seriesGrafico = [];
+        let categoriasX = [];
+        let cores = [];
 
-        if (intervalo > 1) {
-            datas = downsampleDatas(datas, intervalo);
+        /* =====================================================
+           VERIFICAÇÃO DINÂMICA DO FORMATO DE RETORNO DO JSON
+        ===================================================== */
+        const temEstruturaAmbos = data.seriesFixo !== undefined || data.seriesMovel !== undefined;
+
+        if (tipo === "fixo" || tipo === "movel" || !temEstruturaAmbos) {
+            // Se o backend mandou como estrutura de par único ou forçado pela tela
+            const dadosSerie = data.series || data.seriesFixo || data.seriesMovel || [];
+
+            if (dadosSerie.length === 0) {
+                console.warn(`Nenhum registro de CO₂ acima de 1000 ppm para o filtro selecionado.`);
+                if (chart_alerta_co2) chart_alerta_co2.destroy();
+                return;
+            }
+
+            categoriasX = dadosSerie.map(item => {
+                const [ano, mes, dia] = item.dataleitura.split("-");
+                return `${dia}/${mes}/${ano} ${item.horaleitura.substring(0, 5)}`;
+            });
+
+            seriesGrafico = [
+                {
+                    name: `CO₂ ${tipo === "movel" ? "Móvel" : "Fixo"} (>1000 ppm)`,
+                    data: dadosSerie.map(item => item.eco2)
+                }
+            ];
+
+            cores = [tipo === "movel" ? "#7C5CAE" : "#0066CC"];
+        }
+        /* =====================================================
+           MODO: AMBOS TRATADO COM SEGURANÇA
+        ===================================================== */
+        else {
+            const dadosFixo = data.seriesFixo || [];
+            const dadosMovel = data.seriesMovel || [];
+
+            if (dadosFixo.length === 0 && dadosMovel.length === 0) {
+                console.warn("Nenhum registro de CO₂ acima de 1000 ppm encontrado em nenhum equipamento.");
+                if (chart_alerta_co2) chart_alerta_co2.destroy();
+                return;
+            }
+
+            // Une as datas e horas de leituras reais presentes no JSON
+            const linhaDoTempo = [];
+            dadosFixo.forEach(item => linhaDoTempo.push(`${item.dataleitura} ${item.horaleitura}`));
+            dadosMovel.forEach(item => linhaDoTempo.push(`${item.dataleitura} ${item.horaleitura}`));
+
+            // Remove duplicatas de tempo e ordena cronologicamente
+            const timestampsUnicos = [...new Set(linhaDoTempo)].sort();
+
+            categoriasX = timestampsUnicos.map(ts => {
+                const [dataParte, horaParte] = ts.split(" ");
+                const [ano, mes, dia] = dataParte.split("-");
+                return `${dia}/${mes}/${ano} ${horaParte.substring(0, 5)}`;
+            });
+
+            // Mapeia os valores correspondentes de cada equipamento na linha do tempo global
+            const valoresFixo = timestampsUnicos.map(ts => {
+                const [d, h] = ts.split(" ");
+                const ponto = dadosFixo.find(item => item.dataleitura === d && item.horaleitura === h);
+                return ponto ? ponto.eco2 : null;
+            });
+
+            const valoresMovel = timestampsUnicos.map(ts => {
+                const [d, h] = ts.split(" ");
+                const ponto = dadosMovel.find(item => item.dataleitura === d && item.horaleitura === h);
+                return ponto ? ponto.eco2 : null;
+            });
+
+            seriesGrafico = [
+                { name: "CO₂ Fixo (>1000 ppm)", data: valoresFixo },
+                { name: "CO₂ Móvel (>1000 ppm)", data: valoresMovel }
+            ];
+
+            cores = ["#0066CC", "#7C5CAE"];
         }
 
-        // 🔥 CATEGORIAS E VALORES
-        const categorias = datas.map(d => {
-            const [ano, mes, dia] = d.split("-");
-            return `${dia}/${mes}`;
-        });
-
-        const valores = datas.map(d => agrupado[d]);
-
-        // 🔥 CONFIGURAÇÃO DO GRÁFICO (AGORA FICA LINDO)
+        /* =====================================================
+           RENDERIZAÇÃO DO APEXCHARTS
+        ===================================================== */
         const options = {
             chart: {
                 type: "bar",
@@ -123,45 +127,46 @@ async function atualizarGraficoAlertaCO2(inicio, fim) {
                     }
                 }
             },
-
-            series: [
-                {
-                    name: "Maior CO₂ acima de 1000 ppm no dia",
-                    data: valores
-                }
-            ],
-
-            colors: ["#D32F2F"],
-
+            series: seriesGrafico,
+            colors: cores,
             plotOptions: {
                 bar: {
-                    borderRadius: 4,
-                    columnWidth: "55%",
+                    borderRadius: 3,
+                    columnWidth: "65%",
+                    dataLabels: { position: "top" }
                 }
             },
-
             dataLabels: { enabled: false },
-
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ["transparent"]
+            },
             xaxis: {
-                categories: categorias,
+                categories: categoriasX,
+                tickAmount: 12,
                 labels: {
                     rotate: -45,
                     rotateAlways: true,
                     style: { fontSize: "11px" }
                 }
             },
-
             yaxis: {
-                title: { text: "ppm" },
+                title: { text: "Concentração (ppm)" },
                 labels: {
-                    formatter: val => `${val.toFixed(0)}`
+                    formatter: val => val !== null && val !== undefined ? `${val.toFixed(0)}` : ""
                 }
             },
-
             tooltip: {
+                shared: true,
+                intersect: false,
                 y: {
-                    formatter: val => `${val.toFixed(0)} ppm`
+                    formatter: val => val !== null && val !== undefined ? `${val.toFixed(0)} ppm` : "Sem registros"
                 }
+            },
+            legend: {
+                show: true,
+                position: "top"
             }
         };
 
@@ -175,17 +180,16 @@ async function atualizarGraficoAlertaCO2(inicio, fim) {
         chart_alerta_co2.render();
 
     } catch (err) {
-        console.error("Erro ao atualizar gráfico de CO₂ > 1000 ppm:", err);
+        console.error("Erro ao atualizar gráfico de alertas de CO₂:", err);
     }
 }
 
-// Carrega automaticamente
+// Escuta de eventos globais
 document.addEventListener("datasCarregadas", (e) => {
     const { minData, maxData } = e.detail;
     atualizarGraficoAlertaCO2(minData, maxData);
 });
 
-// Botão manual
 document.getElementById("filtrar").addEventListener("click", () => {
     const inicio = document.getElementById("dataInicio").value;
     const fim = document.getElementById("dataFim").value;

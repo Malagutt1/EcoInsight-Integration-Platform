@@ -1,16 +1,19 @@
 import { BASE_PTQA } from "../config.js";
 const base = BASE_PTQA;
-//const base = "../../JSON/"; // remover depois
 
-// Atualizar valores do ninho no DOM
-async function atualizarNinho(inicio, fim) {
+// Atualizar valores
+async function atualizarDados(inicio, fim) {
     try {
+        const tipo = document.getElementById("tipoEquipamento").value;
 
         const res = await axios.get(base + "get_eco2.php", {
-            params: { dataInicio: inicio, dataFim: fim }
+            params: { 
+                dataInicio: inicio, 
+                dataFim: fim,
+                tipo: tipo
+            }
         });
 
-        /* const res = await axios.get(base + "get_eco2.json"); // JSON fake */
         const data = res.data;
 
         if (!data || !data.series) {
@@ -24,10 +27,10 @@ async function atualizarNinho(inicio, fim) {
 
         // Atualiza DOM
         document.getElementById("eco2-media-geral-value").textContent =
-            eco2Media ? `${eco2Media} ppm` : "-- ppm";
+            eco2Media !== null && eco2Media !== undefined ? `${eco2Media} ppm` : "-- ppm";
 
         document.getElementById("eco2-max-value").textContent =
-            eco2Max ? `${eco2Max} ppm` : "-- ppm";
+            eco2Max !== null && eco2Max !== undefined ? `${eco2Max} ppm` : "-- ppm";
 
     } catch (err) {
         console.error("Erro ao carregar dados do ninho:", err);
@@ -37,12 +40,12 @@ async function atualizarNinho(inicio, fim) {
 // Evento disparado pelo main.js
 document.addEventListener("datasCarregadas", (e) => {
     const { minData, maxData } = e.detail;
-    atualizarNinho(minData, maxData);
+    atualizarDados(minData, maxData);
 });
 
 // Botão de Filtro
 document.getElementById("filtrar").addEventListener("click", () => {
     const inicio = document.getElementById("dataInicio").value;
     const fim = document.getElementById("dataFim").value;
-    atualizarNinho(inicio, fim);
+    atualizarDados(inicio, fim);
 });

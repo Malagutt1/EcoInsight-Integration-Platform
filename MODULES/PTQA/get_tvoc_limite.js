@@ -1,165 +1,94 @@
 import { BASE_PTQA } from "../config.js";
 const base = BASE_PTQA;
-//const base = "../../JSON/"; // remover quando subir para o servidor
 let chart_tvoc = null;
 
 /* ======================================================
-   Formatar data + hora (DD/MM HH:mm)
+   Função Global: Converter data para timestamp seguro
 ====================================================== */
-function formatarDataHora(timestamp) {
-    const [data, hora] = timestamp.split(" ");
+function paraTimestamp(data, hora) {
+    if (!data) return 0;
     const [ano, mes, dia] = data.split("-");
-    return `${dia}/${mes} ${hora.substring(0, 5)}`;
+    const [h, m, s] = (hora || "00:00:00").split(":");
+
+    return new Date(
+        Number(ano),
+        Number(mes) - 1,
+        Number(dia),
+        Number(h || 0),
+        Number(m || 0),
+        Number(s || 0)
+    ).getTime();
 }
 
 /* ======================================================
-   Função principal do gráfico TVOC
+   GRÁFICO DE TVOC
 ====================================================== */
 async function atualizarGraficoTVOCLimite(inicio, fim) {
     try {
-        
+        const valorCampo = document.getElementById("limiteLeituras").value.trim();
+        const limite = valorCampo === "" ? 150 : parseInt(valorCampo);
+        const tipoEl = document.getElementById("tipoEquipamento");
+        const tipo = tipoEl ? tipoEl.value : 'ambos';
+
         const res = await axios.get(base + "get_tvoc_limite.php", {
-            params: { dataInicio: inicio, dataFim: fim }
+            params: { dataInicio: inicio, dataFim: fim, limite: limite, tipo: tipo }
         });
-       
 
-        //const res = await axios.get(base + "get_tvoc_limite.json"); // remover depois
         const data = res.data;
+        let seriesGrafico = [];
+        let cores = [];
+        let coresMarcadores = [];
 
-        if (!data.series || data.series.length === 0) {
-            console.warn("Sem dados.");
-            return;
-        }
-
-        /* ======================================================
-           1) Juntar DATA + HORA e filtrar por período
-        ======================================================= */
-        let filtrados = data.series
-            .map(item => ({
-                ...item,
-                timestamp: item.dataleitura + " " + item.horaleitura
-            }))
-            .filter(item => item.dataleitura >= inicio && item.dataleitura <= fim);
-
-        if (filtrados.length === 0) {
-            console.warn("Sem dados no período filtrado.");
-            return;
-        }
-
-        /* ======================================================
-           2) Ordenar por timestamp real
-        ======================================================= */
-        filtrados.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
-
-        /* ======================================================
-           3) LIMITADOR de leituras (sample uniforme)
-        ======================================================= */
-        const input = document.getElementById("limiteLeituras").value.trim();
-
-        // padrão: 150 leituras se o usuário não digitar nada
-        const limite = input === "" ? 150 : parseInt(input);
-
-        let final = [];
-
-        if (limite >= filtrados.length) {
-            final = filtrados; // usa todas
-        } else {
-            const pontosIntermediarios = Math.max(limite - 2, 0);
-
-            final.push(filtrados[0]); // primeira
-
-            if (pontosIntermediarios > 0) {
-                const step = filtrados.length / (pontosIntermediarios + 1);
-
-                for (let i = 1; i <= pontosIntermediarios; i++) {
-                    const index = Math.floor(i * step);
-                    final.push(filtrados[index]);
-                }
-            }
-
-            final.push(filtrados[filtrados.length - 1]); // última
-        }
-
-        /* ======================================================
-           4) Extrair dados para o gráfico
-        ======================================================= */
-        const datas = final.map(i => i.timestamp);
-        const valores = final.map(i => i.tvoc);
-
-        const datasFormatadas = datas.map(formatarDataHora);
-
-        /* ======================================================
-           5) CONFIGURAÇÃO DO GRÁFICO
-        ======================================================= */
-
-        const options = {
-            chart: {
-                type: "area",
-                height: 400,
-                background: "transparent",
-                toolbar: {
-                    show: true,
-                    tools: {
-                        download: false,
-                        selection: false,
-                        zoomin: true,
-                        zoomout: true,
-                        pan: false,
-                        reset: true,
-                        zoom: false
-                    }
-                }
-            },
-
-            series: [{
-                name: "TVOC (ppb)",
-                data: valores
-            }],
-
-            xaxis: {
-                categories: datasFormatadas,
-                tickAmount: 10,
-                labels: {
-                    rotate: -45,
-                    trim: true,
-                    style: { fontSize: "11px" }
-                }
-            },
-
-            dataLabels: { enabled: false },
-
-            tooltip: {
-                x: { formatter: (_, o) => datasFormatadas[o.dataPointIndex] },
-                y: { formatter: v => `${v.toFixed(2)} ppb` }
-            },
-
-            stroke: {
-                curve: "smooth",
-                width: 3
-            },
-
-            colors: ["#D50000"], // vermelho forte → TVOC alto
-
-            markers: {
-                size: 3,
-                colors: ["#9b0000"],
-                strokeColors: "#fff",
-                strokeWidth: 1
-            },
-
-            grid: {
-                borderColor: "#eee",
-                row: { colors: ["#fafafa", "transparent"], opacity: 0.5 }
-            }
+        const processarEixoX = (arrayOriginal) => {
+            if (!arrayOriginal || arrayOriginal.length === 0) return [];
+            return arrayOriginal
+                .map(item => ({ x: paraTimestamp(item.dataleitura, item.horaleitura), y: Number(item.tvoc) }))
+                .filter(item => !isNaN(item.x))
+                .sort((a, b) => a.x - b.x); 
         };
 
-        /* ======================================================
-           6) RENDERIZAÇÃO
-        ======================================================= */
+        if (tipo === "fixo") {
+            const serie = processarEixoX(data.series);
+            if (!serie.length) { console.warn("Sem dados de TVOC."); return; }
+            seriesGrafico = [{ name: "TVOC Fixo", data: serie }];
+            cores = ["#D50000"];
+            coresMarcadores = ["#9b0000"];
+        } 
+        else if (tipo === "movel") {
+            const serie = processarEixoX(data.series);
+            if (!serie.length) { console.warn("Sem dados de TVOC."); return; }
+            seriesGrafico = [{ name: "TVOC Móvel", data: serie }];
+            cores = ["#7C5CAE"];
+            coresMarcadores = ["#654892"];
+        } 
+        else {
+            const serieFixo = processarEixoX(data.seriesFixo);
+            const serieMovel = processarEixoX(data.seriesMovel);
+
+            if (serieFixo.length === 0 && serieMovel.length === 0) { console.warn("Sem dados de TVOC."); return; }
+            if (serieFixo.length) seriesGrafico.push({ name: "TVOC Fixo", data: serieFixo });
+            if (serieMovel.length) seriesGrafico.push({ name: "TVOC Móvel", data: serieMovel });
+
+            cores = ["#D50000", "#7C5CAE"];
+            coresMarcadores = ["#9b0000", "#654892"];
+        }
+
+        const options = {
+            chart: { type: "area", height: 400, background: "transparent", toolbar: { show: true, tools: { download: false, selection: false, zoomin: true, zoomout: true, pan: false, reset: true, zoom: false } } },
+            series: seriesGrafico,
+            xaxis: { type: "datetime", labels: { datetimeUTC: false, style: { fontSize: "11px" } } },
+            dataLabels: { enabled: false },
+            tooltip: { x: { format: "dd/MM/yyyy HH:mm" }, y: { formatter: value => `${Number(value).toFixed(2)} ppb` } },
+            stroke: { curve: "smooth", width: 3 },
+            fill: { type: 'solid', opacity: 0.3 },
+            colors: cores,
+            markers: { size: 3, colors: coresMarcadores, strokeColors: "#fff", strokeWidth: 1 },
+            grid: { borderColor: "#eee", row: { colors: ["#fafafa", "transparent"], opacity: 0.5 } },
+            legend: { show: true, position: "top" }
+        };
+
         const el = document.querySelector("#grafico-tvoc");
-
         if (chart_tvoc) chart_tvoc.destroy();
-
         chart_tvoc = new ApexCharts(el, options);
         chart_tvoc.render();
 
@@ -169,15 +98,14 @@ async function atualizarGraficoTVOCLimite(inicio, fim) {
 }
 
 /* ======================================================
-   Eventos
+   Eventos Únicos Combinados
 ====================================================== */
 document.addEventListener("datasCarregadas", (e) => {
     atualizarGraficoTVOCLimite(e.detail.minData, e.detail.maxData);
 });
 
 document.getElementById("filtrar").addEventListener("click", () => {
-    atualizarGraficoTVOCLimite(
-        document.getElementById("dataInicio").value,
-        document.getElementById("dataFim").value
-    );
+    const inicio = document.getElementById("dataInicio").value;
+    const fim = document.getElementById("dataFim").value;
+    atualizarGraficoTVOCLimite(inicio, fim);
 });

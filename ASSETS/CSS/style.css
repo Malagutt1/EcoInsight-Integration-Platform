@@ -47,6 +47,7 @@ nav {
 }
 
 nav ul {
+  white-space: nowrap;
   display: flex;
   justify-content: center;
   list-style: none;
@@ -87,7 +88,7 @@ nav ul li a:hover {
   align-items: center;
   padding-top: 25px;
   overflow: visible;
-  background-image: url("../img/IFSC.png");
+  background-image: url("../IMG/IFSC.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -338,6 +339,59 @@ nav ul li a:hover {
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
 
+
+/* Container de Cards em 3 colunas no desktop */
+.cards_container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Garante que o efeito de Hover continue funcionando */
+.img-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    height: 200px;
+}
+
+.img-wrapper .hover-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.card_projetos:hover .hover-img {
+    opacity: 1;
+}
+
+/* Tag de identificação nos cards */
+.tag {
+    display: inline-block;
+    background-color: rgba(0, 159, 84, 0.1);
+    color: #009F54;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* Ajuste no card_info para alinhar texto e botão */
+.card_info {
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 220px; /* Mantém altura padrão */
+}
 /* ==============================
    SEÇÃO EQUIPE (.grupo)
 ============================== */

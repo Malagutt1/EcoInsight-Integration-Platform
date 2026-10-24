@@ -1,0 +1,31 @@
+{
+  "blocos": [
+    {
+      "nome": "Bloco B",
+      "salas": ["b10", "b11", "b12", "b13", "b14", "b15"]
+    },
+    {
+      "nome": "Bloco A",
+      "salas": ["biblioteca", "dae", "ra"]
+    },
+    {
+      "nome": "Bloco C",
+      "salas": []
+    },
+    {
+      "nome": "Bloco D",
+      "salas": ["d21", "d22", "d23", "d24", "d25", "d26"]
+    },
+    {
+      "nome": "Bloco E",
+      "salas": ["e21", "e22", "e23", "e24", "e25", "e26"]
+    },
+    {
+      "nome": "Bloco F",
+      "salas": [
+        "f51", "f52", "f53", "f54", "f55", "f56",
+        "f61", "f62", "f63", "f64", "f65", "f66"
+      ]
+    }
+  ]
+}

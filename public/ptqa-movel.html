@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<!-- Página PTQA Móvel - Monitoramento Portátil -->
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PTQA Móvel - Monitoramento Portátil</title>
+    <link rel="stylesheet" href="ASSETS/CSS/styleptqa-movel.css">
+    <link rel="icon" type="image/png" href="ASSETS/IMG/icone_navegador_ptqa.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+    <section class="inicialFundo">
+        <div id="transition-overlay"></div>
+
+        <nav>
+            <ul>
+                <li><a href="./">HOME</a></li>
+                <li><a href="mabel">MABEL</a></li>
+                <li><a href="ptqa">PTQA</a></li>
+                <li><a href="ptqa-movel">PTQA-MOVEL</a></li>
+            </ul>
+        </nav>
+
+        <div class="topo-centralizado">
+
+            <section class="hero-ptqa fade-in">
+                <div class="hero-text">
+                    <div class="badge-iot"><i class="fas fa-wifi"></i> IoT Portátil</div>
+                    <h1 class="titulo-ptqa-movel">PTQA <span class="destaque">Móvel</span></h1>
+                    <h2 class="subtitulo-ptqa-movel">Monitoramento Portátil da Qualidade do Ar</h2>
+                    <p class="hero-description">
+                        Dispositivo compacto com ESP8266 e tela TFT. Medições remotas e pontuais em diferentes ambientes
+                        do IFSC Chapecó para promover a conscientização ambiental.
+                    </p>
+                </div>
+                <div class="hero-visual">
+                    <div class="mockup-dispositivo">
+                        <i class="fas fa-cube"></i>
+                        <span>[ Inserir foto do case em PLA ou Render 3D aqui ]</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="filtros-bar fade-in">
+                <div class="filtro-header">
+                    <i class="fas fa-sliders-h"></i> Parâmetros de Busca
+                </div>
+
+                <div class="filtros-grid">
+                    <div class="control-group">
+                        <label>
+                            <i class="fas fa-microchip"></i> Localização (ESP)
+                        </label>
+
+                        <select id="localizacao" class="filter-input">
+                            <option value="">Carregando salas...</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label><i class="fas fa-calendar-day"></i> Período Inicial</label>
+                        <input type="date" id="dataInicio" class="filter-input">
+                    </div>
+
+                    <div class="control-group">
+                        <label><i class="fas fa-calendar-check"></i> Período Final</label>
+                        <input type="date" id="dataFim" class="filter-input">
+                    </div>
+
+                    <div class="control-group">
+                        <label><i class="fas fa-list-ol"></i> Qtd. Leituras</label>
+                        <input type="number" id="limiteLeituras" placeholder="Ex: 50" class="filter-input">
+                    </div>
+
+                    <button id="filtrar" class="btn-filtrar">
+                        <i class="fas fa-search"></i> Aplicar
+                    </button>
+                </div>
+            </section>
+
+        </div>
+        <section class="info-section">
+            <h2 class="section-title fade-in">O que é o PTQA Móvel?</h2>
+
+            <div class="info-grid fade-in">
+                <div class="info-card">
+                    <h3><i class="fas fa-bullseye"></i> O Problema</h3>
+                    <p>A falta de dados específicos sobre a qualidade do ar em ambientes internos (salas de aula,
+                        laboratórios) do IFSC Chapecó, aliada à baixa visibilidade do projeto PTQA original, que
+                        permanece restrito a estações fixas.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-tools"></i> A Solução</h3>
+                    <p>Um dispositivo portátil de monitoramento adaptado do sistema fixo. Coleta dados em tempo real
+                        (CO₂, VOCs, temperatura, umidade) e exibe em uma tela TFT, facilitando a divulgação e
+                        conscientização.</p>
+                </div>
+
+                <div class="info-card" style="grid-column: 1 / -1;">
+                    <h3><i class="fas fa-project-diagram"></i> Metodologia & Hardware</h3>
+                    <p>
+                        O sistema foi adaptado para uma versão portátil utilizando um <strong>ESP8266</strong>,
+                        abastecido por uma fonte 5V (powerbank). A interface utiliza uma tela TFT 240x320 de oito pinos.
+                        Tudo isso é encapsulado em um molde moderno impresso em 3D com filamento PLA. Os dados são
+                        enviados e integrados ao portal unificado PTQA/MABEL.
+                    </p>
+                </div>
+            </div>
+
+            <section class="info-section">
+
+                <div class="justification-container fade-in">
+                    <h3>Por que usar o PTQA Móvel?</h3>
+                    <p>
+                        O <strong>PTQA Móvel</strong> (PETEQUINHA) amplia o alcance do monitoramento ambiental ao
+                        permitir
+                        medições em diferentes ambientes do campus, de forma prática e acessível. Com isso, alunos,
+                        professores
+                        e gestores passam a ter acesso a dados mais precisos sobre a qualidade do ar, promovendo
+                        conscientização
+                        ambiental e auxiliando na tomada de decisões relacionadas à ventilação e ao conforto dos
+                        espaços.
+                    </p>
+                </div>
+            </section>
+        </section>
+
+        <section class="dashboard-wrapper">
+
+            <!-- ============================
+           1) CARDS PRINCIPAIS (TOPO) - Sem lixo
+           ============================ -->
+
+            <div class="media-max">
+
+                <div class="graficos_card fade-in">
+                    <div class="card-content-data">
+                        <i class="fas fa-smog ni-icon"></i>
+                        <div class="data-text-area">
+                            <h2 class="tooltip"
+                                data-tooltip="eCO₂ = CO₂ equivalente. Indica a estimativa de compostos orgânicos voláteis convertidos em CO₂.">
+                                eCO₂ Média
+                            </h2>
+                            <p class="ninho-data-value" id="eco2-media-geral-value">-- ppm</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <div class="card-content-data">
+                        <i class="fas fa-exclamation-triangle ni-icon"></i>
+                        <div class="data-text-area">
+                            <h2 class="tooltip"
+                                data-tooltip="Maior valor de CO₂ detectado. Útil para identificar momentos de baixíssima ventilação.">
+                                eCO₂ Máximo
+                            </h2>
+                            <p class="ninho-data-value" id="eco2-max-value">-- ppm</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <div class="card-content-data">
+                        <i class="fas fa-flask ni-icon"></i>
+                        <div class="data-text-area">
+                            <h2 class="tooltip"
+                                data-tooltip="Total Volatile Organic Compounds. Média de poluentes químicos voláteis no ar.">
+                                TVOC Médio
+                            </h2>
+                            <p class="ninho-data-value" id="tvoc-media-value">-- ppb</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <div class="card-content-data">
+                        <i class="fas fa-tint ni-icon"></i>
+                        <div class="data-text-area">
+                            <h2 class="tooltip"
+                                data-tooltip="Média da umidade relativa do ar. Valores entre 40% e 60% são ideais para saúde.">
+                                Umidade Média
+                            </h2>
+                            <p class="ninho-data-value" id="umidade-media-value">-- %</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <div class="card-content-data">
+                        <i class="fas fa-thermometer-half ni-icon"></i>
+                        <div class="data-text-area">
+                            <h2 class="tooltip"
+                                data-tooltip="Média térmica dos ambientes por onde o PTQA Móvel passou.">
+                                Temp. Média
+                            </h2>
+                            <p class="ninho-data-value" id="estat_temp_media">-- °C</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <div class="card-content-data">
+                        <i class="fas fa-mobile-alt ni-icon"></i>
+                        <div class="data-text-area">
+                            <h2 class="tooltip"
+                                data-tooltip="Total de unidades 'Petequinha' enviando dados no momento.">
+                                Dispositivos
+                            </h2>
+                            <p class="ninho-data-value" id="dispositivos-ativos">-- un</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ============================
+           2) GRÁFICOS (GRID DE 2 COLUNAS)
+       ============================ -->
+            <div class="charts-grid">
+
+                <div class="card full-width">
+                    <h2>Temperatura</h2>
+                    <div id="grafico-temperatura" class="grafico"></div>
+                </div>
+
+                <div class="card full-width">
+                    <h2 class="tooltip"
+                        data-tooltip="Compostos Orgânicos Voláteis — poluentes liberados por tintas, produtos químicos e materiais.">
+                        TVOC</h2>
+                    <div id="grafico-tvoc" class="grafico"></div>
+                </div>
+
+                <div class="card full-width">
+                    <h2 class="tooltip"
+                        data-tooltip="Quantidade de água presente no ar. Valores altos indicam risco de mofo, e valores baixos causam ressecamento.">
+                        Umidade</h2>
+                    <div id="grafico-umidade" class="grafico"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="tooltip" data-tooltip="Air Quality Index — Índice geral que resume a qualidade do ar.">
+                        AQI</h2>
+                    <div id="grafico-aqi" class="grafico"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="tooltip"
+                        data-tooltip="Mostra os 5 locais com as maiores concentrações de CO₂ registradas.">
+                        Top 5 Locais com maior CO₂
+                    </h2>
+                    <div id="grafico-top5-co2" class="grafico"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="tooltip"
+                        data-tooltip="Quantidade de medições em que o CO₂ ultrapassou 1000 ppm — indicando má ventilação.">
+                        Alertas de CO₂ acima de 1000 ppm</h2>
+                    <div id="grafico-alerta-co2" class="grafico"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="tooltip" data-tooltip="Mostra a distribuição de dispositivos por sala de aula.">
+                        Dispositivos por Localização</h2>
+                    <div id="grafico-localizacao" class="grafico"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="tooltip"
+                        data-tooltip="Mostra a média de TVOC correspondente a cada nível de AQI (0 a 5).">TVOC Médio por
+                        Nível AQI</h2>
+                    <div id="grafico-tvoc-aqi" class="grafico"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="info-section">
+
+            <h2 class="section-title fade-in">Conhecendo o PTQA Móvel</h2>
+
+            <div class="info-grid fade-in">
+                <div class="info-card">
+                    <h3>Portabilidade</h3>
+                    <p>Dispositivo compacto baseado em IoT que permite medições remotas em qualquer ambiente do campus.
+                    </p>
+                    <ul>
+                        <li>Dimensões reduzidas com caixa em PLA impressa em 3D.</li>
+                        <li>Alimentado por bateria recarregável (autonomia de 8-12 horas).</li>
+                    </ul>
+                </div>
+
+                <div class="info-card fade-in">
+                    <h3>Tecnologia ESP8266</h3>
+                    <p>Microcontrolador com conectividade WiFi integrada para comunicação em tempo real.</p>
+                    <ul>
+                        <li><strong>Processamento:</strong> Algoritmos otimizados para IoT.</li>
+                        <li><strong>Conectividade:</strong> WiFi 802.11 b/g/n com baixo consumo.</li>
+                    </ul>
+                </div>
+
+                <div class="info-card fade-in">
+                    <h3>Sensores Integrados</h3>
+                    <p>Suite completa de sensores para monitoramento ambiental abrangente.</p>
+                    <ul>
+                        <li>CO₂ (eCO₂ e TVOC)</li>
+                        <li>Temperatura e Umidade</li>
+                        <li>Pressão Atmosférica</li>
+                    </ul>
+                </div>
+
+                <div class="info-card fade-in">
+                    <h3>Tela TFT 2.4"</h3>
+                    <p>Interface de usuário clara com resolução 240x320 pixels.</p>
+                    <ul>
+                        <li>Exibição em tempo real dos parâmetros ambientais.</li>
+                        <li>Design intuitivo com ícones e cores indicativas.</li>
+                        <li>Facilita a divulgação e conscientização do projeto.</li>
+                    </ul>
+                </div>
+
+                <div class="info-card fade-in" style="grid-column: 1 / -1;">
+                    <h3>Integração com Sistema Central</h3>
+                    <p>
+                        O PTQA Móvel funciona como extensão do sistema PTQA fixo, enviando dados continuamente para o
+                        portal
+                        unificado PTQA/MABEL. Isso permite que administradores acompanhem a qualidade do ar em tempo
+                        real
+                        em diferentes locais do campus, identificando áreas com problemas de ventilação, promovendo
+                        ações
+                        corretivas e conscientizando a comunidade acadêmica sobre a importância da qualidade ambiental.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="objetivos-section fade-in">
+            <h2 class="section-title">Objetivos do Projeto</h2>
+
+            <div class="objetivos-grid">
+                <div class="objetivo-card">
+                    <div class="objetivo-numero">01</div>
+                    <h3>Hardware Compacto</h3>
+                    <p>Adaptar o sistema PTQA para uma versão portátil utilizando microcontrolador ESP8266 com design
+                        moderno em PLA.</p>
+                </div>
+
+                <div class="objetivo-card">
+                    <div class="objetivo-numero">02</div>
+                    <h3>Sensores Precisos</h3>
+                    <p>Selecionar e integrar sensores adequados para CO₂, VOCs, temperatura, umidade e pressão
+                        atmosférica.</p>
+                </div>
+
+                <div class="objetivo-card">
+                    <div class="objetivo-numero">03</div>
+                    <h3>Interface Intuitiva</h3>
+                    <p>Desenvolver tela TFT com exibição clara e intuitiva, facilitando a interpretação dos dados pelos
+                        usuários.</p>
+                </div>
+
+                <div class="objetivo-card">
+                    <div class="objetivo-numero">04</div>
+                    <h3>Integração Centralizada</h3>
+                    <p>Implementar armazenamento em servidor e integração completa com portal PTQA/MABEL para análise
+                        holística.</p>
+                </div>
+
+                <div class="objetivo-card">
+                    <div class="objetivo-numero">05</div>
+                    <h3>Validação em Campo</h3>
+                    <p>Realizar testes em diferentes ambientes do campus, demonstrando precisão e promovendo
+                        conscientização.</p>
+                </div>
+
+                <div class="objetivo-card">
+                    <div class="objetivo-numero">06</div>
+                    <h3>Divulgação Comunitária</h3>
+                    <p>Ampliar visibilidade do projeto PTQA através de demonstrações em turmas e grupos de interesse.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="rodape fade-in">
+            <div class="rodape-container">
+                <!-- Coluna esquerda -->
+                <div class="rodape-esquerda">
+                    <div class="if">
+                        <img src="ASSETS/IMG/IFSC LOGO.png" alt="Logo IFSC" class="logo-footer">
+
+                        <p class="titulo-ifsc">
+                            Instituto Federal de Santa Catarina<br>
+                            Câmpus Chapecó — 2026.1
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Linha divisória -->
+                <div class="rodape-divisor"></div>
+
+                <!-- Coluna direita -->
+                <div class="rodape-direita">
+                    <p class="titulo-projeto">
+                        Portal de Integração MABEL & PTQA Móvel<br>
+                        Desenvolvido na disciplina <strong>Oficina de Integração 3</strong><br>
+                        IFSC - Câmpus Chapecó • 2026.1
+                    </p>
+
+                    <div class="links-rodape">
+                        <a href="https://github.com/Malagutt1/EcoInsight-Integration-Platform" class="repo"
+                            target="_blank">
+                            <img src="ASSETS/IMG/git.png" alt="GitHub"> Repositório
+                        </a>
+                        <a href="http://apexcharts.com/" class="api" target="_blank">
+                            <img src="ASSETS/IMG/apexchart.png" alt="Biblioteca"> Biblioteca de Gráficos
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="linha-final">
+
+            <p class="copy">
+                © 2026 — Instituto Federal de Santa Catarina — Câmpus Chapecó · Oficina de Integração 3
+            </p>
+        </footer>
+
+        <script src="ASSETS/JS/ptqa-movel.js"></script>
+        <script type="module" src="MODULES/PTQA-MOVEL/main.js"></script>
+
+</body>
+
+</html>

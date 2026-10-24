@@ -1,0 +1,1041 @@
+/* =========================================================
+   1. RESET & VARIÁVEIS GLOBAIS
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+}
+
+:root {
+    /* Paleta de Cores do seu layout original */
+    --bg: #F5F7FB;
+    --card: #FFFFFF;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    
+    --primary: #6B3FA0;
+    --primary-hover: #5D3FA0;
+    
+    --danger: #DC2626;
+    --danger-bg: #FEF2F2;
+    
+    --success-bg: #ECFDF3;
+    --success-text: #027A48;
+    
+    --shadow: 
+        0 1px 2px rgba(0, 0, 0, 0.04), 
+        0 4px 12px rgba(0, 0, 0, 0.04);
+        
+    --radius: 14px;
+    
+    /* Configurações da nova estrutura de Sidebar */
+    --sidebar-width: 260px;
+    --sidebar-collapsed: 80px;
+    --transition: 0.25s ease;
+}
+
+/* =========================================================
+   2. ESTRUTURA DE LAYOUT (SIDEBAR + CONTEÚDO)
+========================================================= */
+
+.dashboard-wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    transition: margin-left var(--transition), width var(--transition);
+    min-height: 100vh;
+}
+
+/* Estado da estrutura quando a Sidebar está recolhida (Desktop) */
+.main-wrapper.sidebar-collapsed {
+    margin-left: var(--sidebar-collapsed);
+    width: calc(100% - var(--sidebar-collapsed));
+}
+
+.main-content {
+    padding: 32px;
+    width: 100%;
+    flex: 1;
+}
+
+/* =========================================================
+   3. SIDEBAR COMPLETA (FIXA E RESPONSIVA)
+========================================================= */
+
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 18px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1100;
+    transition: transform var(--transition), width var(--transition), padding var(--transition);
+}
+
+/* Botão Flutuante de Toggle na Sidebar (Desktop) */
+.sidebar-toggle-btn {
+    position: absolute;
+    top: 24px;
+    right: -15px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 50%;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+    z-index: 1150;
+}
+
+.sidebar-toggle-btn:hover {
+    background: #F9FAFB;
+    color: var(--primary);
+}
+
+/* Elementos Internos da Sidebar */
+.sidebar-top {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+    transition: margin var(--transition), justify-content var(--transition);
+}
+
+.logo-area img {
+    width: 44px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.logo-area h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+}
+
+.logo-area span {
+    color: var(--muted);
+    font-size: 0.78rem;
+    display: block;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+.nav-item:hover {
+    background: #F3F4F6;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.nav-item:hover i {
+    color: var(--primary);
+}
+
+.nav-item.active {
+    background: rgba(107, 63, 160, 0.08);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.nav-item.active i {
+    color: var(--primary);
+}
+
+/* Seção do Usuário no Rodapé da Sidebar */
+.sidebar-bottom {
+    position: relative;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.user-menu-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    padding: 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    transition: background var(--transition);
+}
+
+.user-menu-trigger:hover {
+    background: #F3F4F6;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.user-avatar.adm { background: var(--primary); }
+.user-avatar.user { background: #2563EB; }
+
+.user-info-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-role {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.user-menu-icon {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* Menu Dropdown Acoplado */
+.user-menu {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    z-index: 1200;
+}
+
+.user-menu.active {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.user-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.user-menu-item:hover {
+    background: #F3F4F6;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.user-menu-item.logout {
+    color: var(--danger);
+}
+
+.user-menu-item.logout:hover {
+    background: var(--danger-bg);
+}
+
+/* =========================================================
+   4. COMPORTAMENTO DA SIDEBAR RECOLHIDA (DESKTOP)
+========================================================= */
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed);
+    padding: 24px 10px;
+}
+
+.sidebar.collapsed .logo-area div,
+.sidebar.collapsed .nav-item span,
+.sidebar.collapsed .user-info-text,
+.sidebar.collapsed .user-menu-icon {
+    display: none !important;
+}
+
+.sidebar.collapsed .logo-area {
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.sidebar.collapsed .nav-item {
+    justify-content: center;
+    padding: 12px;
+}
+
+.sidebar.collapsed .user-menu-trigger {
+    justify-content: center;
+    padding: 8px;
+}
+
+.user-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all var(--transition);
+    border: none;
+    background: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+}
+
+.user-menu-item:hover {
+    background: #F9FAFB;
+    color: var(--primary);
+}
+
+.user-menu-item i {
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.user-menu-item:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+}
+
+.user-menu-item.logout-item {
+    color: var(--danger);
+}
+
+.user-menu-item.logout-item:hover {
+    background: var(--danger-bg);
+}
+
+.user-menu-item.logout-item {
+    color: var(--danger);
+}
+
+/* Overlay Escura para Mobile */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1150;
+    opacity: 0;
+    transition: opacity var(--transition);
+    pointer-events: none;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* =========================================================
+   5. COMPONENTES DE CONTEÚDO (CARDS, PAINÉIS, ALERTA)
+========================================================= */
+
+.page-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.local-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+}
+
+.card-header-local {
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+.card-header-local h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.card-header-local i {
+    color: var(--primary);
+}
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+}
+
+.page-title i {
+    color: var(--primary);
+}
+
+/* Grid de Estatísticas */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.dashboard-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 90px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(107, 63, 160, 0.07);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.dashboard-card h3 {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.dashboard-card p {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.1;
+}
+
+/* Alertas Customizados */
+.alert {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.alert-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.alert-danger {
+    background: var(--danger-bg);
+    color: #B42318;
+}
+
+/* =========================================================
+   6. FORMULÁRIOS & CORREÇÃO CRÍTICA DAS LABELS (BUGFREE)
+========================================================= */
+
+/* Força todo agrupamento de formulário a alinhar perfeitamente à esquerda */
+.form-group {
+    margin-bottom: 1.25rem;
+    text-align: left !important;
+}
+
+/* Alinhamento estruturado e limpo para todas as labels do sistema */
+label,
+.form-group label,
+.modal-body label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+    display: inline-block;
+    text-align: left !important;
+}
+
+.form-control {
+    height: 46px;
+    border-radius: 10px;
+    border: 1px solid #D1D5DB;
+    padding: 0 14px;
+    font-size: .95rem;
+    color: var(--text);
+    background-color: #FFFFFF;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: none !important;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(107, 63, 160, .10) !important;
+    background-color: #FFFFFF;
+}
+
+select.form-control {
+    padding: 0 10px;
+}
+
+.form-check {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-check-input {
+    margin: 0;
+    position: relative;
+}
+
+/* =========================================================
+   7. TABELAS DE DADOS
+========================================================= */
+
+.table-responsive {
+    margin-top: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+.table {
+    margin: 0;
+}
+
+.table thead {
+    background: #F9FAFB;
+}
+
+.table thead th {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 700;
+    padding: 18px;
+}
+
+.table td {
+    padding: 16px 18px;
+    border-top: 1px solid #F3F4F6;
+    vertical-align: middle !important;
+    font-size: .95rem;
+}
+
+.table tbody tr {
+    transition: background .15s ease;
+}
+
+.table tbody tr:hover {
+    background: #FAFAFA;
+}
+
+/* =========================================================
+   8. BOTÕES, BADGES E AÇÕES
+========================================================= */
+
+.btn-custom {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-custom:hover {
+    background: var(--primary-hover);
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.btn-custom:active {
+    transform: scale(0.98);
+}
+
+.btn-back {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s ease;
+}
+
+.btn-back:hover {
+    background: #F9FAFB;
+    text-decoration: none;
+    color: var(--text);
+}
+
+/* Botões rápidos de ação nas tabelas */
+.btn-action-table {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    cursor: pointer;
+}
+
+.btn-action-table:hover {
+    transform: translateY(-1px);
+}
+
+.btn-edit {
+    background: #F3F4F6;
+    color: #374151;
+}
+
+.btn-edit:hover {
+    background: #E5E7EB;
+}
+
+.btn-delete {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.btn-delete:hover {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+
+/* Estilo-base compartilhado por todos os badges */
+.badge-adm,
+.badge-user,
+.badge-danger {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Sucesso / situação normal */
+.badge-adm {
+    background: #F3E8FF;
+    color: #7C3AED;
+}
+
+/* Neutro / atenção */
+.badge-user {
+    background: #F3F4F6;
+    color: #4B5563;
+}
+
+/* Erro / situação crítica */
+.badge-danger {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.badge-adm {
+    background: #F3E8FF;
+    color: #7C3AED;
+}
+
+.badge-user {
+    background: #F3F4F6;
+    color: #4B5563;
+}
+
+/* =========================================================
+   9. MODAIS (BOOTSTRAP ADAPTADO)
+========================================================= */
+
+.modal-content {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .10);
+}
+
+.modal-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+}
+
+.modal-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 24px;
+    background: #FAFAFA;
+}
+
+
+/* =========================================================
+   HEADER DO PAINEL DE MONITORAMENTO
+========================================================= */
+
+.main-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 0 0 24px;
+    margin-bottom: 28px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.main-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 0;
+
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+
+    color: var(--text);
+}
+
+.main-header h1 i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: rgba(107, 63, 160, 0.09);
+    color: var(--primary);
+
+    font-size: 1.2rem;
+}
+
+.main-header p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   CABEÇALHO DAS SEÇÕES
+========================================================= */
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0;
+
+    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+}
+
+.section-heading h2 i {
+    color: var(--primary);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.section-heading p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   10. MEDIA QUERIES (RESPONSIVIDADE INTELIGENTE)
+========================================================= */
+
+/* Tablet & Mobile de modo Geral (Breakdown da Sidebar) */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%);
+        z-index: 1300;
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .main-wrapper,
+    .main-wrapper.sidebar-collapsed {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+    
+    .main-content {
+        padding: 20px;
+    }
+    
+    .page-card {
+        padding: 20px;
+    }
+}
+
+/* Celulares (Ajustes finos de visualização) */
+@media (max-width: 768px) {
+
+    .main-header {
+        padding-bottom: 20px;
+        margin-bottom: 22px;
+        gap: 12px;
+    }
+
+    .header-left {
+        gap: 10px;
+    }
+
+    .main-header h1 {
+        gap: 10px;
+        font-size: 1.4rem;
+        letter-spacing: -0.025em;
+    }
+
+    .main-header h1 i {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+
+    .main-header p {
+        font-size: 0.88rem;
+        line-height: 1.5;
+    }
+
+    .page-title {
+        font-size: 1.4rem;
+    }
+    
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Evita que tabelas esmaguem dados, forçando rolagem lateral suave */
+    .table td,
+    .table th {
+        white-space: nowrap;
+    }
+    
+    .btn-custom, .btn-back {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .section-heading {
+        gap: 6px;
+        margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.08rem;
+        gap: 9px;
+    }
+
+    .section-heading h2 i {
+        font-size: 1rem;
+    }
+
+    .section-heading p {
+        font-size: 0.85rem;
+    }
+
+    
+}
+
+@media (max-width: 420px) {
+    .main-header h1 {
+        font-size: 1.2rem;
+    }
+
+    .main-header h1 i {
+        width: 34px;
+        height: 34px;
+        font-size: 0.9rem;
+    }
+
+    .main-header p {
+        font-size: 0.84rem;
+    }
+
+    .section-heading h2 {
+        font-size: 1rem;
+    }
+
+    .section-heading p {
+        font-size: 0.82rem;
+    }
+}

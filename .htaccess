@@ -1,0 +1,88 @@
+# ==================== SEGURANÇA & REESCRITA ====================
+# Desativa o MultiViews para evitar que o XAMPP tente adivinhar as extensões sozinho e quebre as rotas limpas
+Options -MultiViews -Indexes
+RewriteEngine On
+
+# ==================== REMOVER BARRA FINAL (TRAILING SLASH) ====================
+# Se a requisição terminar com uma barra, NÃO for uma pasta real e NÃO for a raiz vazia...
+# Remove a barra e faz um redirecionamento visível (R=301) para limpar a URL do navegador.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [L,R=301]
+
+# ==================== EXCEÇÃO PARA A API ====================
+# Ajustado para aceitar tanto localmente (/oi3-PTQA/api/) quanto na nuvem (/api/)
+RewriteCond %{REQUEST_URI} ^.*/api/ [NC]
+RewriteRule ^ - [L]
+
+# ==================== DIRETÓRIO PADRÃO ====================
+DirectoryIndex index.html index.php
+
+# Se acessar a raiz vazia, joga direto para o index.html dentro da public
+RewriteRule ^$ public/index.html [QSA,L]
+
+# ==================== ROTAS CUSTOMIZADAS (SEM BARRA NO FINAL) ====================
+
+# /ptqa -> redireciona internamente para o arquivo correto
+RewriteRule ^ptqa$ public/ptqa/ptqa.html [L,QSA]
+
+# /ptqa/alguma-coisa
+RewriteRule ^ptqa/([a-zA-Z0-9_-]+)$ public/ptqa/$1.html [L,QSA]
+
+# /mabel -> redireciona internamente para o arquivo correto
+RewriteRule ^mabel$ public/mabel/mabel.html [L,QSA]
+
+# /mabel/alguma-coisa
+RewriteRule ^mabel/([a-zA-Z0-9_-]+)$ public/mabel/$1.html [L,QSA]
+
+# ==================== REMOVER EXTENSÃO .HTML E .PHP ====================
+# Se o usuário digitar /mabel ou /ptqa, o Apache busca em public/mabel.html de forma invisível
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^([^/]+)$ public/$1.html [NC,L]
+
+
+# Se não achar o .html, tenta o .php dentro de public/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^([^/]+)$ public/$1.php [NC,L]
+
+# ==================== ROTEAMENTO GERAL PARA PASTA PUBLIC ====================
+# Garante que pastas internas como public/css, public/js e imagens funcionem perfeitamente
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/$1 [L,QSA]
+
+# ==================== PROTEÇÃO DE ARQUIVOS ====================
+<FilesMatch "\.(env|sql|backup|log|ini|sh|inc|bak)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ==================== CACHE & PERFORMANCE ====================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+    ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript
+</IfModule>
+
+# ==================== HEADERS DE SEGURANÇA ====================
+<IfModule mod_headers.c>
+    Header set X-UA-Compatible "IE=edge"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

@@ -1,90 +1,46 @@
 import { BASE_MABEL } from "../config.js";
 const base = BASE_MABEL;
-//const base = "../../JSON/"; // apagar essa linha e descomentar linha 4
-let chart_ninho = null; // Variável renomeada para T Ninho
-
-// Função para calcular a diferença em dias
-function calcularDiferencaEmDias(dataInicio, dataFim) {
-    const inicio = new Date(dataInicio);
-    const fim = new Date(dataFim);
-    const diffTime = Math.abs(fim - inicio);
-    return Math.ceil(diffTime / (1000 * 60 * 60 * 24)); // Converte para dias
-}
+let chart_ninho = null;
 
 // busca dados filtrados
 async function atualizarGraficoNINHO(inicio, fim) {
     try {
-        const res = await axios.get(base + "get_ninho.php", {
-            params: { dataInicio: inicio, dataFim: fim }
-        });
+        // 🔥 Pega o valor do input
+        const limiteLeituras = document.getElementById("limiteLeituras").value || null;
 
-        //const res = await axios.get(base + "get_ninho.json"); // Endpoint adaptado
+        const params = { dataInicio: inicio, dataFim: fim };
+        
+        // Adiciona o limite apenas se foi preenchido
+        if (limiteLeituras && limiteLeituras > 0) {
+            params.limite = limiteLeituras;
+        }
+
+        const res = await axios.get(base + "get_ninho.php", { params });
         const data = res.data;
 
-        //  Agora o JSON vem em data.series
         if (!data.series || data.series.length === 0) {
             console.warn("Sem dados para o intervalo selecionado.");
             return;
         }
 
-        // 🔥 Filtra manualmente pelo intervalo
-        const filtrados = data.series.filter(item => {
-            return item.dataInclusao >= inicio && item.dataInclusao <= fim;
-        });
-
-        if (filtrados.length === 0) {
-            console.warn("Sem dados para o intervalo selecionado.");
-            return;
-        }
-
-        //  Separa as datas e os valores
-        const datas = filtrados.map(item => item.dataInclusao);
-        const valores = filtrados.map(item => item.ninho); // CAMPO DE DADOS ALTERADO
-
-        //  Converte datas para dd/mm/yyyy
-        const datasFormatadas = datas.map((d) => {
-            if (!d.includes("-")) return d;
-            const [ano, mes, dia] = d.split("-");
-            return `${dia}/${mes}/${ano}`;
-        });
-
-        // Calcula o número de dias entre a data de início e a data de fim
-        const diffDias = calcularDiferencaEmDias(inicio, fim);
-
-        // Se o intervalo for menor ou igual a 60 dias, mostra 1 ponto por dia
-        let intervalo = 1;
-        if (diffDias > 60) {
-            intervalo = 5; // Se o intervalo for maior que 60 dias, mostra 1 ponto a cada 5 dias
-        }
-
-        // Filtra os dados conforme o intervalo
-        const dadosFiltrados = [];
-        let dataAnterior = null;
-
-        filtrados.forEach((item, index) => {
-            const dataAtual = new Date(item.dataInclusao);
-            if (!dataAnterior) {
-                dadosFiltrados.push(item); // Adiciona o primeiro ponto de dados
-                dataAnterior = dataAtual;
-            } else {
-                const diffDias = Math.floor((dataAtual - dataAnterior) / (1000 * 60 * 60 * 24)); // Diferença em dias
-                if (diffDias >= intervalo) {
-                    dadosFiltrados.push(item);
-                    dataAnterior = dataAtual;
-                }
+        // 🔥 Formata data e hora corretamente
+        const datasFormatadasFiltradas = data.series.map((item) => {
+            let dataFormatada = item.dataInclusao;
+            if (dataFormatada.includes("-")) {
+                const [ano, mes, dia] = dataFormatada.split("-");
+                dataFormatada = `${dia}/${mes}/${ano}`;
             }
+            
+            let horaFormatada = "00:00";
+            if (item.horaInclusao) {
+                const hora = item.horaInclusao.split(":");
+                horaFormatada = `${hora[0]}:${hora[1]}`;
+            }
+            
+            return `${dataFormatada} ${horaFormatada}`;
         });
 
-        // Filtra as datas e valores dos dados filtrados
-        const datasFiltradas = dadosFiltrados.map(item => item.dataInclusao);
-        const valoresFiltrados = dadosFiltrados.map(item => item.ninho); // CAMPO DE DADOS ALTERADO
-
-        // Converte datas filtradas para o formato dd/mm/yyyy
-        const datasFormatadasFiltradas = datasFiltradas.map((d) => {
-            if (!d.includes("-")) return d;
-            const [ano, mes, dia] = d.split("-");
-            return `${dia}/${mes}/${ano}`;
-        });
+        const valoresFiltrados = data.series.map(item => item.ninho);
 
         const options = {
             chart: {
@@ -105,18 +61,18 @@ async function atualizarGraficoNINHO(inicio, fim) {
                 }
             },
             series: [{
-                name: "Temperatura do Ninho", // NOME DA SÉRIE ALTERADO
-                data: valoresFiltrados // Usando os dados filtrados
+                name: "Temperatura do Ninho",
+                data: valoresFiltrados
             }],
             xaxis: {
-                categories: datasFormatadasFiltradas, // Usando as datas filtradas
+                categories: datasFormatadasFiltradas,
                 tickAmount: 10,
                 labels: {
                     rotate: -45,
                     show: true,
                     hideOverlappingLabels: true,
                     trim: true,
-                    maxHeight: 60,
+                    maxHeight: 80,
                     style: { fontSize: "11px" },
                 },
             },
@@ -128,10 +84,10 @@ async function atualizarGraficoNINHO(inicio, fim) {
                 y: { formatter: (val) => `${val.toFixed(2)} °C` },
             },
             stroke: { curve: "smooth", width: 3 },
-            colors: ["#FF8F00"], // COR: mabel-dark
+            colors: ["#FF8F00"],
             markers: {
                 size: 3,
-                colors: ["#b76f03ff"], // Cor escura para o marcador
+                colors: ["#b76f03ff"],
                 strokeColors: "#fff",
                 strokeWidth: 1,
             },
@@ -156,8 +112,8 @@ async function atualizarGraficoNINHO(inicio, fim) {
     }
 }
 
-/* 🔥 ESCUTA O EVENTO GLOBAL MANDADO PELO main.js
-   e só então carrega o gráfico
+/*  
+   🔥 ESCUTA O EVENTO GLOBAL MANDADO PELO main.js
 */
 document.addEventListener("datasCarregadas", (e) => {
     const { minData, maxData } = e.detail;
@@ -170,4 +126,3 @@ document.getElementById("filtrar").addEventListener("click", () => {
     const fim = document.getElementById("dataFim").value;
     atualizarGraficoNINHO(inicio, fim);
 });
-

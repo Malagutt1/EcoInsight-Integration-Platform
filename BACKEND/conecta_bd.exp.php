@@ -7,9 +7,9 @@
 // e preencha com os dados do seu banco
 
 $host = 'localhost';
-$dbname = 'nome_do_banco';
-$username = 'usuario';
-$password = 'senha';
+$dbname = 'miguelde_oficina3';
+$username = 'root';
+$password = '';
 
 try {
     $conn = new PDO(

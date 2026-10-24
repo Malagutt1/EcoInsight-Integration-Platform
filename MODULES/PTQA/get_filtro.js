@@ -1,64 +1,37 @@
 import { BASE_PTQA } from "../config.js";
 const base = BASE_PTQA;
-//const base = "../../JSON/";
 let chart_resumo = null;
 
 // Atualizar gráfico
 async function atualizarGraficoResumo(inicio, fim) {
     try {
-        const res = await axios.get(base + "get_filtro.php", {
-            params: { dataInicio: inicio, dataFim: fim }
-        });
+        // Captura o select de equipamentos da tela de forma dinâmica
+        let tipo = document.getElementById("tipoEquipamento")?.value || "ambos";
 
-        //const res = await axios.get(base + "get_filtro.json"); // JSON local
+        const res = await axios.get(base + "get_filtro.php", {
+            params: { dataInicio: inicio, dataFim: fim, tipo: tipo }
+        });
         const data = res.data.series;
 
         if (!data || data.length === 0) {
             console.warn("Nenhum dado retornado.");
+            if (chart_resumo) chart_resumo.destroy();
             return;
         }
 
-        // ========================
-        // 1. CALCULAR MÉDIAS (SEM UMIDADE)
-        // ========================
-        let somaTemp = 0,
-            somaCO2 = 0,
-            somaTVOC = 0,
-            somaPressao = 0,
-            somaAQI = 0;
-
-        let contTemp = 0,
-            contCO2 = 0,
-            contTVOC = 0,
-            contPressao = 0,
-            contAQI = 0;
+        // =====================================================
+        // 1. CALCULAR MÉDIAS (INCLUINDO UMIDADE)
+        // =====================================================
+        let somaTemp = 0, somaCO2 = 0, somaTVOC = 0, somaPressao = 0, somaUmidade = 0, somaAQI = 0;
+        let contTemp = 0, contCO2 = 0, contTVOC = 0, contPressao = 0, contUmidade = 0, contAQI = 0;
 
         data.forEach(item => {
-
-            if (item.temperatura !== null && !isNaN(item.temperatura)) {
-                somaTemp += item.temperatura;
-                contTemp++;
-            }
-
-            if (item.eco2 !== null && !isNaN(item.eco2)) {
-                somaCO2 += item.eco2;
-                contCO2++;
-            }
-
-            if (item.tvoc !== null && !isNaN(item.tvoc)) {
-                somaTVOC += item.tvoc;
-                contTVOC++;
-            }
-
-            if (item.pressao !== null && !isNaN(item.pressao)) {
-                somaPressao += item.pressao;
-                contPressao++;
-            }
-
-            if (item.aqi !== null && !isNaN(item.aqi)) {
-                somaAQI += item.aqi;
-                contAQI++;
-            }
+            if (item.temperatura !== null && !isNaN(item.temperatura)) { somaTemp += item.temperatura; contTemp++; }
+            if (item.eco2 !== null && !isNaN(item.eco2)) { somaCO2 += item.eco2; contCO2++; }
+            if (item.tvoc !== null && !isNaN(item.tvoc)) { somaTVOC += item.tvoc; contTVOC++; }
+            if (item.pressao !== null && !isNaN(item.pressao)) { somaPressao += item.pressao; contPressao++; }
+            if (item.umidade !== null && !isNaN(item.umidade)) { somaUmidade += item.umidade; contUmidade++; }
+            if (item.aqi !== null && !isNaN(item.aqi)) { somaAQI += item.aqi; contAQI++; }
         });
 
         const medias = {
@@ -66,18 +39,19 @@ async function atualizarGraficoResumo(inicio, fim) {
             eco2: contCO2 ? parseFloat((somaCO2 / contCO2).toFixed(2)) : 0,
             tvoc: contTVOC ? parseFloat((somaTVOC / contTVOC).toFixed(2)) : 0,
             pressao: contPressao ? parseFloat((somaPressao / contPressao).toFixed(2)) : 0,
+            umidade: contUmidade ? parseFloat((somaUmidade / contUmidade).toFixed(2)) : 0,
             aqi: contAQI ? parseFloat((somaAQI / contAQI).toFixed(2)) : 0,
         };
 
-
-        // ========================
-        // 2. SERIES DO DONUT (SEM UMIDADE)
-        // ========================
+        // =====================================================
+        // 2. SÉRIES DO DONUT (COM VALORES REAIS DO SEU LAYOUT)
+        // =====================================================
         const valores = [
             medias.temp,
             medias.eco2,
             medias.tvoc,
             medias.pressao,
+            medias.umidade,
             medias.aqi
         ];
 
@@ -86,12 +60,15 @@ async function atualizarGraficoResumo(inicio, fim) {
             "CO₂ médio",
             "TVOC médio",
             "Pressão média",
+            "Umidade média",
             "AQI médio"
         ];
 
-        // ========================
-        // 3. CONFIGURAÇÃO DO DONUT
-        // ========================
+        const unidades = ["°C", "ppm", "ppb", "hPa", "%", "AQI"];
+
+        // =====================================================
+        // 3. CONFIGURAÇÃO EXATA DO SEU LAYOUT PREFERIDO
+        // =====================================================
         const options = {
             chart: {
                 type: "donut",
@@ -100,15 +77,16 @@ async function atualizarGraficoResumo(inicio, fim) {
                 toolbar: { show: false }
             },
 
-            series: valores,
+            series: valores, // Gráfico gerado de forma nativa sobre os dados reais
             labels: labels,
 
             colors: [
-                "#009F54",
-                "#D32F2F",
-                "#b76f03",
-                "#00663A",
-                "#FFC107"
+                "#009F54", // Verde
+                "#D32F2F", // Vermelho
+                "#b76f03", // Marrom/Laranja
+                "#00663A", // Verde Escuro
+                "#008FFB", // Azul para Umidade
+                "#FFC107"  // Amarelo
             ],
 
             dataLabels: { enabled: false },
@@ -137,7 +115,6 @@ async function atualizarGraficoResumo(inicio, fim) {
                 fontSize: "13px",
                 formatter: function (val, opts) {
                     const valor = opts.w.globals.series[opts.seriesIndex];
-                    const unidades = ["°C", "ppm", "ppb", "hPa", "AQI"];
                     return `${val} - ${valor.toFixed(2)} ${unidades[opts.seriesIndex]}`;
                 }
             },
@@ -145,7 +122,6 @@ async function atualizarGraficoResumo(inicio, fim) {
             tooltip: {
                 y: {
                     formatter: function (val, opts) {
-                        const unidades = ["°C", "ppm", "ppb", "hPa", "AQI"];
                         return `${val.toFixed(2)} ${unidades[opts.seriesIndex]}`;
                     }
                 }
@@ -153,9 +129,9 @@ async function atualizarGraficoResumo(inicio, fim) {
             stroke: { width: 0 }
         };
 
-        // ========================
+        // =====================================================
         // 4. RENDERIZAR
-        // ========================
+        // =====================================================
         const el = document.querySelector("#grafico-resumo");
 
         if (chart_resumo) {

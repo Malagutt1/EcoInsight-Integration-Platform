@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../ASSETS/IMG/icone_navegador_mabel.png">
+    <title>Monitoramento das Abelhas - MABEL</title>
+    <link rel="stylesheet" href="../ASSETS/CSS/stylemabel.css">
+    <link rel="stylesheet" href="../ASSETS/CSS/stylemabel-extra.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="pagina-container">
+        <div id="transition-overlay"></div>
+
+        <section class="inicialFundo">
+            <div class="overlay-top"></div>
+            <div class="nav-container">
+                <nav class="nav-global">
+                    <ul>
+                        <li><a href="../">HOME</a></li>
+                        <li><a href="../mabel">MABEL</a></li>
+                        <li><a href="../ptqa">PTQA</a></li>
+                        <li><a href="../ptqa-movel">PTQA-MOVEL</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-local">
+                    <ul>
+                        <li><a href="historia">HISTÓRIA</a></li>
+                        <li><a href="abelhas">ABELHAS</a></li>
+                        <li><a href="meliponicultura">MELIPONICULTURA</a></li>
+                        <li><a href="monitoramento">MONITORAMENTO</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+
+        <main>
+            <section class="DASHBOARDMABEL fade-in">
+                <div class="oficina-header-container">
+                    <span class="tag-top">TECNOLOGIA E NATUREZA</span>
+                    <h1>Como Funciona o Monitoramento?</h1>
+                    <p class="subtitle">Integração de Sistemas para a Conservação Ambiental</p>
+                </div>
+            </section>
+
+            <div class="content-wrapper">
+                <section class="monitoramento-intro fade-in section-card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-microchip"></i> Inteligência no Meliponário</h2>
+                        <div class="header-line"></div>
+                    </div>
+
+                    <div class="intro-box">
+                        <div class="intro-icon-container">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="intro-text">
+                            <p>
+                                No projeto do meliponário no IFSC, o <strong>Arduino</strong> está sendo utilizado como
+                                a base para monitoramento das condições do ambiente onde as abelhas vivem. Ele atua como
+                                um microcontrolador, responsável por coletar dados de sensores, processá-los e,
+                                possivelmente, transmitir essas informações para análise.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-grid-tecnica">
+                        <div class="texto-tecnico">
+                            <p>
+                                Os sensores conectados ao Arduino medem <strong>temperatura e umidade</strong>, fatores
+                                essenciais para o bem-estar das abelhas. O objetivo desse sistema é garantir um
+                                monitoramento eficiente e em tempo real, ajudando a identificar variações ambientais que
+                                possam afetar a colmeia.
+                            </p>
+                            <ul class="features-list">
+                                <li><i class="fas fa-check-circle"></i> Coleta automatizada de dados via sensores</li>
+                                <li><i class="fas fa-check-circle"></i> Análise de umidade relativa e temperatura</li>
+                                <li><i class="fas fa-check-circle"></i> Identificação de variações em tempo real</li>
+                                <li><i class="fas fa-check-circle"></i> Base para tomada de decisões técnicas</li>
+                            </ul>
+                        </div>
+                        <div class="imagem-tecnica">
+                            <div class="img-container">
+                                <img src="https://mabel.migueldebarba.com.br/imagens/arduino02.jpeg"
+                                    alt="Arduino e Sensores" class="img-hardware">
+                                <div class="img-overlay-label">Protótipo Arduino</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="justification-container fade-in">
+                    <div class="check-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="justification-text">
+                        <h3>Importância do Monitoramento Ambiental</h3>
+                        <p>
+                            A manutenção de uma temperatura estável é crucial para o desenvolvimento das larvas e a
+                            saúde da colmeia. O sistema MABEL permite compreender como o clima local influencia o
+                            comportamento das espécies, garantindo que qualquer alteração brusca seja detectada
+                            prontamente.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="rodape fade-in">
+            <div class="rodape-container">
+                <div class="rodape-esquerda">
+                    <div class="if">
+                        <img src="../ASSETS/IMG/IFSC LOGO.png" alt="Logo IFSC" class="logo-footer">
+                        <p class="titulo-ifsc">
+                            Instituto Federal de Santa Catarina<br>
+                            Câmpus Chapecó — 2026.1
+                        </p>
+                    </div>
+                </div>
+                <div class="rodape-divisor"></div>
+                <div class="rodape-direita">
+                    <p class="titulo-projeto">
+                        Portal de Integração MABEL & PTQA<br>
+                        Desenvolvido na disciplina <strong>Oficina de Integração 3</strong><br>
+                        IFSC - Câmpus Chapecó • 2026.1
+                    </p>
+                    <div class="links-rodape">
+                        <a href="https://github.com/Malagutt1/EcoInsight-Integration-Platform" class="repo"
+                            target="_blank">
+                            <img src="../ASSETS/IMG/git.png" alt="GitHub"> Repositório
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="linha-final">
+            <p class="copy">© 2026 — IFSC Câmpus Chapecó · Oficina de Integração 3</p>
+        </footer>
+    </div>
+
+    <script src="../ASSETS/JS/mabel.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = { threshold: 0.1 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>

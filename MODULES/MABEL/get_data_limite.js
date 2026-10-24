@@ -5,7 +5,7 @@ export async function carregarDatasLimite() {
         const { minData, maxData } = res.data;
         
         /* // 🔥 JSON falso simulando resposta do backend
-        const fakeResponse = { minData: "2024-12-13", maxData: "2025-08-07" };
+        const fakeResponse = { minData: "2026-12-13", maxData: "2026-08-19" };
 
         //const { minData, maxData } = res.data;
         const { minData, maxData } = fakeResponse; */

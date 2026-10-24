@@ -1,0 +1,1 @@
+//Aqui vai ter o código que vai forçar o ESP a gravar uma nova leitura fora do horario convenciional (aos minutos 00, 15, 30 e 45)

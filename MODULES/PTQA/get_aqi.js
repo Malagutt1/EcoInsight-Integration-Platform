@@ -50,24 +50,27 @@ async function atualizarGraficoAQI(inicio, fim) {
             console.warn("Informe dataInicio e dataFim.");
             return;
         }
-
         
         // modo servidor
         const res = await axios.get(base + "get_aqi.php", {
             params: { dataInicio: inicio, dataFim: fim }
         });
         const data = res.data;
-       
 
         // modo offline (json local)
         //const res = await axios.get(base + "get_aqi.json");
         
+        // Extrai as 3 séries do JSON
+        const AQIRUIM  = Array.isArray(data.series?.AQIRUIM)  ? data.series.AQIRUIM  : [];
+        const AQIMEDIO = Array.isArray(data.series?.AQIMEDIO) ? data.series.AQIMEDIO : [];
+        const AQIBOM   = Array.isArray(data.series?.AQIBOM)   ? data.series.AQIBOM   : [];
 
-        const AQIRUIM = Array.isArray(data.series?.AQIRUIM) ? data.series.AQIRUIM : [];
-        const AQIBOM  = Array.isArray(data.series?.AQIBOM)  ? data.series.AQIBOM  : [];
-
-        if (AQIRUIM.length === 0 && AQIBOM.length === 0) {
+        if (AQIRUIM.length === 0 && AQIMEDIO.length === 0 && AQIBOM.length === 0) {
             console.warn("Sem dados de AQI no backend.");
+            if (chart_aqi) {
+                chart_aqi.destroy();
+                chart_aqi = null;
+            }
             return;
         }
 
@@ -76,17 +79,16 @@ async function atualizarGraficoAQI(inicio, fim) {
         // ==============================
         const agrupado = {};
 
-        AQIBOM.forEach(item => {
+        // Função auxiliar para evitar repetição de código
+        const registrarLeitura = (item, categoria) => {
             const d = item.dataleitura;
-            if (!agrupado[d]) agrupado[d] = { bom: 0, ruim: 0 };
-            agrupado[d].bom++;
-        });
+            if (!agrupado[d]) agrupado[d] = { bom: 0, medio: 0, ruim: 0 };
+            agrupado[d][categoria]++;
+        };
 
-        AQIRUIM.forEach(item => {
-            const d = item.dataleitura;
-            if (!agrupado[d]) agrupado[d] = { bom: 0, ruim: 0 };
-            agrupado[d].ruim++;
-        });
+        AQIBOM.forEach(item => registrarLeitura(item, "bom"));
+        AQIMEDIO.forEach(item => registrarLeitura(item, "medio"));
+        AQIRUIM.forEach(item => registrarLeitura(item, "ruim"));
 
         // ==============================
         // FILTRA PELO INTERVALO DE DATAS
@@ -108,15 +110,22 @@ async function atualizarGraficoAQI(inicio, fim) {
         // ==========================================
         // APLICA DOWNSAMPLING (após agrupamento)
         // ==========================================
-        const diffDias = calcularDiferencaEmDias(inicio, fim);
-        const intervalo = diffDias > 80 ? 7 : 1;  // se for >80 dias, registros aparecem a cada 7 dias
+        const MAX_LINHAS = 20;  // máximo de barras a renderizar
+        let intervalo = 1;
+        
+        if (datas.length > MAX_LINHAS) {
+            // calcula intervalo necessário para limitar a MAX_LINHAS
+            intervalo = Math.ceil(datas.length / MAX_LINHAS);
+        }
+        
         if (intervalo > 1) {
             datas = downsampleDatas(datas, intervalo);
         }
 
-        // séries (contagens por data)
-        const serie_bom = datas.map(d => agrupado[d]?.bom ?? 0);
-        const serie_ruim = datas.map(d => agrupado[d]?.ruim ?? 0);
+        // séries (contagens por data extraídas do objeto agrupado)
+        const serie_bom   = datas.map(d => agrupado[d]?.bom ?? 0);
+        const serie_medio = datas.map(d => agrupado[d]?.medio ?? 0);
+        const serie_ruim  = datas.map(d => agrupado[d]?.ruim ?? 0);
 
         // datas formatadas para labels
         const datasFormatadas = datas.map(d => {
@@ -158,14 +167,19 @@ async function atualizarGraficoAQI(inicio, fim) {
                 }
             },
 
+            // Séries invertidas: BOM, MÉDIO e RUIM
             series: [
+                {
+                    name: "AQI Bom (AQI 1-2)",
+                    data: serie_bom
+                },
+                {
+                    name: "AQI Médio (AQI = 3)",
+                    data: serie_medio
+                },
                 {
                     name: "AQI Ruim (AQI ≥ 4)",
                     data: serie_ruim
-                },
-                {
-                    name: "AQI Bom (AQI = 1)",
-                    data: serie_bom
                 }
             ],
 
@@ -176,9 +190,11 @@ async function atualizarGraficoAQI(inicio, fim) {
                 }
             },
 
+            // Cores invertidas para acompanhar a ordem das séries
             colors: [
-                "#D32F2F", // vermelho (ruim)
-                "#4CAF50"  // verde (bom)
+                "#4CAF50", // verde (bom)
+                "#FBC02D", // amarelo (médio)
+                "#D32F2F"  // vermelho (ruim)
             ],
 
             fill: {
@@ -241,3 +257,14 @@ if (btnFiltrar) {
         atualizarGraficoAQI(inicio, fim);
     });
 }
+
+/* * +-------------------+-------------------+-------------------------------+
+ * | Qtd de datas      | Intervalo         | Comportamento                 |
+ * +-------------------+-------------------+-------------------------------+
+ * | ≤ 20              | 1                 | Linear — mostra TODAS as datas|
+ * | 21 - 40           | 2                 | Pula a cada 2 dias            |
+ * | 41 - 60           | 3                 | Pula a cada 3 dias            |
+ * | 100               | 5                 | Pula a cada 5 dias            |
+ * | 400               | 20                | Pula a cada 20 dias           |
+ * +-------------------+-------------------+-------------------------------+
+ * */

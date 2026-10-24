@@ -1,73 +1,159 @@
 import { BASE_PTQA } from "../config.js";
+
 const base = BASE_PTQA;
 //const base = "../../JSON/";
+
 let chart_alerta_pressao = null;
 
-// Atualizar gráfico
+/* ======================================================
+   Função auxiliar para remover o "vão" dos anos
+====================================================== */
+function parseDataNormalizada(data, hora) {
+    // Extrai o mês e o dia da leitura original
+    const [ano, mes, dia] = data.split("-");
+    // Forçamos um ano fixo padrão (ex: 2026) para que ambas as séries fiquem no mesmo espaço de tempo
+    return new Date(`2026-${mes}-${dia}T${hora}`).getTime();
+}
+
+/* ======================================================
+   Função principal do gráfico
+====================================================== */
 async function atualizarGraficoAlertaPressao(inicio, fim) {
+
     try {
-        
-        const res = await axios.get(base + "get_pressao_limite.php", {
-            params: { dataInicio: inicio, dataFim: fim }
-        });
-       
+        const valorCampo = document.getElementById("limiteLeituras").value.trim();
+        const limite = valorCampo === "" ? 150 : parseInt(valorCampo);
+        const tipo = document.getElementById("tipoEquipamento").value;
 
-        //const res = await axios.get(base + "get_pressao_limite.json");
-        let dados = res.data.series;
-
-        if (!dados || dados.length === 0) {
-            console.warn("Nenhum registro de pressão < 1000 hPa no período.");
-            return;
-        }
-
-        // FILTRAR PELO PERÍODO
-        dados = dados.filter(item => {
-            const dataItem = new Date(item.dataleitura);
-            const dInicio = new Date(inicio);
-            const dFim = new Date(fim);
-
-            return dataItem >= dInicio && dataItem <= dFim;
-        });
-
-        if (dados.length === 0) {
-            console.warn("Sem registros neste período.");
-            return;
-        }
-
-        // AGRUPAR POR DATA → pegar a MENOR pressão do dia
-        const agrupado = {};
-
-        dados.forEach(item => {
-            const d = item.dataleitura;
-
-            if (!agrupado[d]) {
-                agrupado[d] = item.pressao;
-            } else {
-                if (item.pressao < agrupado[d]) {
-                    agrupado[d] = item.pressao;
+        const res = await axios.get(
+            base + "get_pressao_limite.php",
+            {
+                params: {
+                    dataInicio: inicio,
+                    dataFim: fim,
+                    limite: limite,
+                    tipo: tipo
                 }
             }
-        });
+        );
 
-        // LISTA DE DATAS ORDENADAS
-        let datas = Object.keys(agrupado).sort();
+        const data = res.data;
 
-        // 🔥 REMOVE DATAS COM VALORES NULOS, 0 OU INVALIDOS
-        datas = datas.filter(d => {
-            const v = agrupado[d];
-            return v !== null && v !== undefined && v !== 0 && !isNaN(v);
-        });
+        let seriesGrafico = [];
+        let cores = [];
+        let coresMarcadores = [];
 
-        // 🔥 CATEGORIAS E VALORES (já sem buracos)
-        const categorias = datas.map(d => {
-            const [ano, mes, dia] = d.split("-");
-            return `${dia}/${mes}`;
-        });
+        /* ======================================================
+           FIXO (Dados de 2025)
+        ====================================================== */
+        if (tipo === "fixo") {
+            if (!data.series || data.series.length === 0) {
+                console.warn("Sem dados de pressão < 1000 (Fixo).");
+                return;
+            }
 
-        const valores = datas.map(d => agrupado[d]);
+            const serie = data.series
+                .map(item => ({
+                    // x recebe o timestamp normalizado para sumir com o espaço em branco
+                    x: parseDataNormalizada(item.dataleitura, item.horaleitura),
+                    y: item.pressao,
+                    // Guardamos a data original formatada para o Tooltip
+                    dataReal: `${item.dataleitura.split('-').reverse().join('/')} ${item.horaleitura.substring(0, 5)}`
+                }))
+                .sort((a, b) => a.x - b.x);
 
+            seriesGrafico = [
+                {
+                    name: "Pressão Fixo",
+                    data: serie
+                }
+            ];
 
-        // CONFIG DO GRÁFICO
+            cores = ["#0066CC"];
+            coresMarcadores = ["#003d88"];
+        }
+
+        /* ======================================================
+           MOVEL (Dados de 2026)
+        ====================================================== */
+        else if (tipo === "movel") {
+            if (!data.series || data.series.length === 0) {
+                console.warn("Sem dados de pressão < 1000 (Móvel).");
+                return;
+            }
+
+            const serie = data.series
+                .map(item => ({
+                    x: parseDataNormalizada(item.dataleitura, item.horaleitura),
+                    y: item.pressao,
+                    dataReal: `${item.dataleitura.split('-').reverse().join('/')} ${item.horaleitura.substring(0, 5)}`
+                }))
+                .sort((a, b) => a.x - b.x);
+
+            seriesGrafico = [
+                {
+                    name: "Pressão Móvel (<1000 hPa)",
+                    data: serie
+                }
+            ];
+
+            cores = ["#7C5CAE"];
+            coresMarcadores = ["#654892"];
+        }
+
+        /* ======================================================
+           AMBOS (Períodos distintos: 2025 vs 2026 colados)
+        ====================================================== */
+        else {
+            const serieFixo = (data.seriesFixo || [])
+                .map(item => ({
+                    x: parseDataNormalizada(item.dataleitura, item.horaleitura),
+                    y: item.pressao,
+                    dataReal: `${item.dataleitura.split('-').reverse().join('/')} ${item.horaleitura.substring(0, 5)}`
+                }))
+                .sort((a, b) => a.x - b.x);
+
+            const serieMovel = (data.seriesMovel || [])
+                .map(item => ({
+                    x: parseDataNormalizada(item.dataleitura, item.horaleitura),
+                    y: item.pressao,
+                    dataReal: `${item.dataleitura.split('-').reverse().join('/')} ${item.horaleitura.substring(0, 5)}`
+                }))
+                .sort((a, b) => a.x - b.x);
+
+            if (serieFixo.length === 0 && serieMovel.length === 0) {
+                console.warn("Sem dados de pressão < 1000.");
+                return;
+            }
+
+            if (serieFixo.length > 0) {
+                seriesGrafico.push({
+                    name: "Pressão Fixo",
+                    data: serieFixo
+                });
+            }
+
+            if (serieMovel.length > 0) {
+                seriesGrafico.push({
+                    name: "Pressão Móvel ",
+                    data: serieMovel
+                });
+            }
+
+            cores = [
+                "#0066CC",
+                "#7C5CAE"
+            ];
+
+            coresMarcadores = [
+                "#003d88",
+                "#654892"
+            ];
+        }
+
+        /* ======================================================
+           Configuração do gráfico
+        ====================================================== */
         const options = {
             chart: {
                 type: "area",
@@ -87,18 +173,16 @@ async function atualizarGraficoAlertaPressao(inicio, fim) {
                 }
             },
 
-            series: [{
-                name: "Pressão (<1000 hPa)",
-                data: valores // usa os valores filtrados por dia
-            }],
+            series: seriesGrafico,
 
             xaxis: {
-                categories: categorias, // datas formatadas (dd/mm)
-                tickAmount: 10,
+                type: "datetime",
                 labels: {
-                    rotate: -45,
-                    rotateAlways: true,
-                    style: { fontSize: "11px" }
+                    datetimeUTC: false,
+                    format: "dd/MM", // Exibe apenas Dia/Mês no eixo X para ocultar o ano unificado fictício
+                    style: {
+                        fontSize: "11px"
+                    }
                 }
             },
 
@@ -107,8 +191,15 @@ async function atualizarGraficoAlertaPressao(inicio, fim) {
             },
 
             tooltip: {
-                x: { formatter: (_, opts) => categorias[opts.dataPointIndex] },
-                y: { formatter: (val) => `${val.toFixed(2)} hPa` },
+
+                x: {
+                    format: "dd/MM/yyyy HH:mm"
+                },
+
+                y: {
+                    formatter: v =>
+                        `${v.toFixed(2)} hPa`
+                }
             },
 
             stroke: {
@@ -116,21 +207,35 @@ async function atualizarGraficoAlertaPressao(inicio, fim) {
                 width: 3
             },
 
-            colors: ["#0066CC"], // azul do gráfico de pressão
+            colors: cores,
 
             markers: {
                 size: 3,
-                colors: ["#003d88"],  // marcador mais escuro
+                colors: coresMarcadores,
                 strokeColors: "#fff",
-                strokeWidth: 1,
+                strokeWidth: 1
             },
 
             grid: {
                 borderColor: "#eee",
-                row: { colors: ["#fafafa", "transparent"], opacity: 0.5 },
+                row: {
+                    colors: [
+                        "#fafafa",
+                        "transparent"
+                    ],
+                    opacity: 0.5
+                }
             },
+
+            legend: {
+                show: true,
+                position: "top"
+            }
         };
 
+        /* ======================================================
+           Renderizar gráfico
+        ====================================================== */
         const el = document.querySelector("#grafico-pressao");
 
         if (chart_alerta_pressao) {
@@ -141,20 +246,21 @@ async function atualizarGraficoAlertaPressao(inicio, fim) {
         chart_alerta_pressao.render();
 
     } catch (err) {
-        console.error("Erro ao atualizar gráfico de pressão:", err);
+        console.error("Erro no gráfico de pressão:", err);
     }
 }
 
-// ===============================
-// EVENTOS
-// ===============================
+/* ======================================================
+   Eventos
+====================================================== */
+
 document.addEventListener("datasCarregadas", (e) => {
-    const { minData, maxData } = e.detail;
-    atualizarGraficoAlertaPressao(minData, maxData);
+    atualizarGraficoAlertaPressao(e.detail.minData, e.detail.maxData);
 });
 
 document.getElementById("filtrar").addEventListener("click", () => {
-    const inicio = document.getElementById("dataInicio").value;
-    const fim = document.getElementById("dataFim").value;
-    atualizarGraficoAlertaPressao(inicio, fim);
+    atualizarGraficoAlertaPressao(
+        document.getElementById("dataInicio").value,
+        document.getElementById("dataFim").value
+    );
 });

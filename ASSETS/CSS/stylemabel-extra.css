@@ -1,0 +1,662 @@
+/* ===== MELHORIA VISUAL GLOBAL ===== */
+.inicialFundo {
+    position: relative;
+    z-index: 2;
+}
+
+/* 1. Estrutura Base */
+.content-wrapper {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+}
+
+/* ================================================= */
+/* 2. ESTRUTURA DA NAVEGAÇÃO (FIXA NO TOPO)          */
+/* ================================================= */
+.nav-container {
+    position: fixed;
+    top: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+    width: auto;
+}
+
+.nav-container nav {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+}
+
+.nav-container ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+}
+
+/* MENU GLOBAL */
+.nav-global {
+    background-color: var(--mabel-orange) !important;
+    padding: 10px 30px !important;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.nav-global ul { 
+    gap: 40px !important; 
+}
+
+.nav-global ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    padding: 10px 20px !important;
+    border-radius: 20px;
+    transition: all var(--transicao-media);
+}
+
+.nav-global ul li a:hover {
+    background: linear-gradient(to bottom, #cc6d00, #d2bd00);
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* MENU LOCAL */
+.nav-local {
+    background: var(--accent-dark) !important;
+    padding: 8px 25px !important;
+    border-radius: 50px;
+    opacity: 0.95;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+}
+
+.nav-local ul { 
+    gap: 22px !important; 
+}
+
+.nav-local ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    padding: 6px 12px !important;
+    opacity: 0.85;
+    transition: all var(--transicao-media);
+}
+
+.nav-local ul li a:hover {
+    opacity: 1;
+    color: var(--mabel);
+}
+
+/* ================================================= */
+/* 3. HEADER (Letreiro com efeito Glassmorphism)     */
+/* ================================================= */
+.oficina-header-container {
+    text-align: center;
+    padding: 80px 30px;
+    background: rgba(0, 0, 0, 0.55); 
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    /* Margem top 160px para não bater no menu fixo */
+    margin: 100px auto 20px; 
+    max-width: 900px;
+}
+
+.tag-top {
+    background: var(--mabel);
+    color: var(--accent-dark);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.oficina-header-container h1 {
+    color: #fff;
+    font-size: 3.5rem;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--mabel) !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    opacity: 0.9;
+}
+
+/* ================================================= */
+/* 4. SEÇÃO SOBRE & EQUIPE                           */
+/* ================================================= */
+.section-card {
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 
+        0 15px 35px rgba(0,0,0,0.08),
+        0 0 0 2px rgba(255,193,7,0.08);
+    transition: 0.3s;
+}
+
+.section-card:hover {
+    transform: translateY(-6px);
+}
+
+.intro-box {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    background: linear-gradient(to right, #fff8d6, #ffffff);
+    padding: 30px;
+    border-radius: 18px;
+    border-left: 6px solid var(--mabel);
+    margin-bottom: 50px;
+}
+
+.intro-icon-container {
+    background: var(--mabel);
+    min-width: 60px; 
+    height: 60px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    border-radius: 15px; 
+    font-size: 1.5rem; 
+    color: var(--accent-dark);
+}
+
+/* Títulos das Seções Internas (Equipe e Orientação) */
+.section-header {
+    margin-bottom: 35px;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0;
+}
+
+.section-header h2 i {
+    color: var(--mabel);
+}
+
+.header-line {
+    width: 60px;
+    height: 4px;
+    background: var(--mabel);
+    margin-top: 15px;
+    border-radius: 2px;
+}
+
+/* Grid da Equipe */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.person-card {
+    background: #fdfdfd;
+    border: 1px solid #f0f0f0;
+    padding: 25px;
+    border-radius: 20px;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.person-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--mabel-light);
+}
+
+.card-role {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--mabel-dark);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* Lista de Desenvolvedores */
+.clean-list { list-style: none; padding: 0; margin: 0; }
+.clean-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; color: var(--texto); font-weight: 500; }
+.clean-list li i { color: var(--mabel); font-size: 1.1rem; }
+
+/* Bloco de Orientação e Apoio */
+.mentor-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mentor-item {
+    background: rgba(0,0,0,0.02);
+    padding: 15px;
+    border-radius: 12px;
+    border-left: 4px solid var(--mabel);
+}
+
+.mentor-item .label {
+    font-size: 0.75rem;
+    color: #777;
+    text-transform: uppercase;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.mentor-item p {
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+/* ================================================= */
+/* 5. LINHA DO TEMPO (CRONOGRAMA)                    */
+/* ================================================= */
+.fases-container {
+    background: #f5f5f5;
+    padding: 60px 40px;
+    border-radius: 30px;
+}
+
+.section-title-center {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.step-badge {
+    background-color: var(--mabel) !important;
+    color: var(--accent-dark) !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.title-underline {
+    width: 60px;
+    height: 5px;
+    background-color: var(--mabel);
+    margin: 15px auto 25px;
+    border-radius: 10px;
+}
+
+.fases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.fase-card {
+    background: #fff;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+    border-bottom: 4px solid transparent;
+}
+
+.fase-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-bottom-color: var(--mabel);
+}
+
+.fase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.fase-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--fundo);
+    color: var(--mabel-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.2rem;
+}
+
+.fase-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(0,0,0,0.05);
+}
+
+/* Fase em destaque (Chegada das Abelhas) */
+.fase-card.destaque { 
+    background: linear-gradient(135deg, var(--mabel), #ffd54f); 
+    box-shadow: 0 10px 30px rgba(255,193,7,0.4);
+    border-bottom: none;
+}
+
+.fase-card.destaque h3,
+.fase-card.destaque p,
+.fase-card.destaque small {
+    color: var(--accent-dark) !important;
+}
+
+/* ================================================= */
+/* 6. APROVAÇÃO (Preto/Escuro)                       */
+/* ================================================= */
+.justification-container {
+    background: var(--accent-dark);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 50px;
+    border-radius: 24px;
+    margin-top: 20px;
+}
+
+.check-icon {
+    font-size: 3.5rem;
+    color: var(--mabel);
+}
+
+.justification-text h3 {
+    color: var(--mabel);
+    margin-bottom: 10px;
+}
+
+/* ================================================= */
+/* 7. ANIMAÇÕES FADE-IN                              */
+/* ================================================= */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Estilo específico para a seção de hardware/tecnica */
+.info-grid-tecnica {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.img-hardware {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.img-hardware:hover {
+    transform: scale(1.02);
+}
+
+.imagem-tecnica {
+    text-align: center;
+}
+
+.caption {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.features-list li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--texto);
+    font-weight: 500;
+}
+
+.features-list i {
+    color: var(--mabel-dark);
+}
+
+/* ================================================= */
+/* 8. RESPONSIVIDADE                                 */
+/* ================================================= */
+@media (max-width: 768px) {
+    .nav-container { top: 1%; width: 95%; }
+    .nav-global { padding: 10px 15px !important; }
+    .nav-global ul { gap: 15px !important; }
+    
+    .oficina-header-container {
+        margin: 120px auto 40px; /* Ajuste mobile para o topo */
+        padding: 50px 20px;
+    }
+    
+    .oficina-header-container h1 {
+        font-size: 2.2rem;
+    }
+
+    .content-wrapper {
+        margin: 30px auto;
+        gap: 40px;
+    }
+
+    .intro-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .justification-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .info-grid-tecnica {
+        grid-template-columns: 1fr;
+    }
+    
+    .imagem-tecnica {
+        order: -1; /* Imagem fica em cima no mobile */
+    }
+}
+
+/* ================================================= */
+/* RESPONSIVIDADE PROFISSIONAL (SEM CONFLITO)        */
+/* ================================================= */
+
+/* ---------- TABLET (até 992px) ---------- */
+@media (max-width: 992px) {
+
+    .nav-container {
+        top: 2%;
+        gap: 10px;
+    }
+
+    .nav-global ul {
+        gap: 20px !important;
+    }
+
+    .nav-local ul {
+        gap: 15px !important;
+    }
+
+    .oficina-header-container {
+        margin: 120px auto 30px;
+        padding: 60px 25px;
+    }
+
+    .oficina-header-container h1 {
+        font-size: 2.6rem;
+    }
+
+    .content-wrapper {
+        gap: 70px;
+    }
+
+    .section-card {
+        padding: 40px;
+    }
+}
+
+
+/* ---------- MOBILE (até 768px) ---------- */
+@media (max-width: 768px) {
+
+    /* NAV CONTAINER */
+    .nav-container {
+        top: 15px;
+        width: 95%;
+        gap: 8px;
+    }
+
+    /* NAV GLOBAL */
+    .nav-global {
+        width: 100%;
+        padding: 8px 12px !important;
+        display: flex;
+        justify-content: center;
+    }
+
+    .nav-global ul {
+        gap: 8px !important;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-global ul li a {
+        font-size: 0.8rem !important;
+        padding: 6px 10px !important;
+    }
+
+    /* NAV LOCAL */
+    .nav-local {
+        width: 100%;
+        padding: 6px 10px !important;
+        display: flex;
+        justify-content: center;
+    }
+
+    .nav-local ul {
+        gap: 6px !important;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-local ul li a {
+        font-size: 0.7rem !important;
+        padding: 5px 8px !important;
+    }
+
+    /* HEADER */
+    .oficina-header-container {
+        margin: 140px auto 40px;
+        padding: 45px 20px;
+    }
+
+    .oficina-header-container h1 {
+        font-size: 2.2rem;
+    }
+
+    /* LAYOUT */
+    .content-wrapper {
+        margin: 20px auto;
+        gap: 50px;
+    }
+
+    .section-card {
+        padding: 30px;
+    }
+
+    .intro-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .justification-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+}
+
+
+/* ---------- TELAS PEQUENAS (até 480px) ---------- */
+@media (max-width: 480px) {
+
+    /* NAV */
+    .nav-global ul li a {
+        font-size: 0.75rem !important;
+    }
+
+    .nav-local ul li a {
+        font-size: 0.65rem !important;
+    }
+
+    /* HEADER */
+    .oficina-header-container {
+        margin-top: 160px;
+        padding: 40px 15px;
+    }
+
+    .oficina-header-container h1 {
+        font-size: 1.8rem;
+    }
+
+    /* TEXTOS */
+    .section-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .card-role {
+        font-size: 0.7rem;
+    }
+
+    .mentor-item p {
+        font-size: 0.95rem;
+    }
+}

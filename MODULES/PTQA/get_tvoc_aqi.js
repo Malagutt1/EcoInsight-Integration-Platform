@@ -1,150 +1,251 @@
 import { BASE_PTQA } from "../config.js";
+
 const base = BASE_PTQA;
-//const base = "../../JSON/"; // remover quando for para o servidor
 
 let chart_tvoc = null;
 
 async function atualizarGraficoTVOC(inicio, fim) {
-    try {
-        
-        const res = await axios.get(base + "get_tvoc_aqi.php", {
-            params: { dataInicio: inicio, dataFim: fim }
-        });
-       
 
-        //const res = await axios.get(base + "get_tvoc_aqi.json"); // remover depois
+    try {
+
+        const tipo =
+            document.getElementById("tipoEquipamento").value;
+
+        const res = await axios.get(
+            base + "get_tvoc_aqi.php",
+            {
+                params: {
+                    dataInicio: inicio,
+                    dataFim: fim,
+                    tipo: tipo
+                }
+            }
+        );
+
         const data = res.data;
 
-        if (!data.series || data.series.length === 0) {
-            console.warn("Sem dados para o período.");
-            return;
-        }
+        let options = null;
 
-        // ============================
-        // PREPARAR DADOS PARA O GRÁFICO
-        // ============================
+        /* ======================================================
+           FIXO OU MOVEL
+        ====================================================== */
+        if (data.series) {
 
-        // Eixo Y (categorias)
-        const categoriasAQI = data.series.map(item => "AQI " + item.aqi);
-        console.log(categoriasAQI);
+            if (data.series.length === 0) {
+                console.warn("Sem dados.");
+                return;
+            }
 
-        // Eixo X (TVOC médio)
-        const tvocValores = data.series.map(item => item.tvoc_medio);
+            const categoriasAQI =
+                data.series.map(
+                    item => `AQI ${item.aqi}`
+                );
 
-        // Cores por nível AQI
-        const coresAQI = [
-            "#3CB043", // AQI 0 -> verde
-            "#7CD420", // AQI 1 -> verde amarelado
-            "#FFD600", // AQI 2 -> amarelo
-            "#FF8F00", // AQI 3 -> laranja (cor padrão Mabel)
-            "#FF5252", // AQI 4 -> vermelho claro
-            "#D50000"  // AQI 5 -> vermelho escuro
-        ];
+            const tvocValores =
+                data.series.map(
+                    item => item.tvoc_medio
+                );
 
-        const cores = data.series.map(item => coresAQI[item.aqi] || "#888");
+            const coresAQI = [
+                "#3CB043",
+                "#7CD420",
+                "#FFD600",
+                "#FF8F00",
+                "#FF5252",
+                "#D50000"
+            ];
 
-        // ============================
-        // CONFIGURAÇÃO DO GRÁFICO
-        // ============================
+            const cores =
+                data.series.map(
+                    item => coresAQI[item.aqi] || "#888"
+                );
 
-        const options = {
-            chart: {
-                type: "bar",
-                height: 400,
-                background: "transparent",
-                toolbar: {
-                    show: true,
-                    tools: {
-                        download: true,
-                        zoom: false,
-                        pan: false,
-                        reset: false
+            options = {
+
+                chart: {
+                    type: "bar",
+                    height: 400,
+                    background: "transparent",
+                    toolbar: {
+                        show: true
+                    }
+                },
+
+                plotOptions: {
+                    bar: {
+                        horizontal: true,
+                        borderRadius: 5,
+                        distributed: true
+                    }
+                },
+
+                series: [
+                    {
+                        name: "TVOC Médio (ppb)",
+                        data: tvocValores
+                    }
+                ],
+
+                xaxis: {
+                    categories: categoriasAQI,
+                    title: {
+                        text: "TVOC Médio (ppb)"
+                    }
+                },
+
+                colors: cores,
+
+                dataLabels: {
+                    enabled: true,
+                    formatter: val =>
+                        `${val.toFixed(2)} ppb`
+                },
+
+                tooltip: {
+                    y: {
+                        formatter: val =>
+                            `${val.toFixed(2)} ppb`
                     }
                 }
-            },
+            };
+        }
 
-            plotOptions: {
-                bar: {
-                    horizontal: true,
-                    borderRadius: 5,
-                    distributed: true  // cada barra sua própria cor
-                }
-            },
+        /* ======================================================
+           AMBOS
+        ====================================================== */
+        else {
 
-            series: [{
-                name: "TVOC Médio (ppb)",
-                data: tvocValores
-            }],
+            const categoriasAQI =
+                ["AQI 1", "AQI 2", "AQI 3", "AQI 4", "AQI 5"];
 
-            xaxis: {
-                categories: categoriasAQI,
-                title: { text: "TVOC Médio (ppb)" },
-                labels: {
-                    style: { fontSize: "12px" }
-                }
-            },
+            const tvocFixo =
+                [0, 0, 0, 0, 0];
 
+            const tvocMovel =
+                [0, 0, 0, 0, 0];
 
-            yaxis: {
-                type: "category",
-                categories: categoriasAQI,
-                labels: {
+            (data.seriesFixo || [])
+                .forEach(item => {
+
+                    tvocFixo[item.aqi - 1] =
+                        item.tvoc_medio;
+                });
+
+            (data.seriesMovel || [])
+                .forEach(item => {
+
+                    tvocMovel[item.aqi - 1] =
+                        item.tvoc_medio;
+                });
+
+            options = {
+
+                chart: {
+                    type: "bar",
+                    height: 400,
+                    background: "transparent",
+                    toolbar: {
+                        show: true
+                    }
+                },
+
+                plotOptions: {
+                    bar: {
+                        horizontal: true,
+                        borderRadius: 5
+                    }
+                },
+
+                series: [
+                    {
+                        name: "PTQA Fixo",
+                        data: tvocFixo
+                    },
+                    {
+                        name: "PTQA Móvel",
+                        data: tvocMovel
+                    }
+                ],
+
+                xaxis: {
+                    categories: categoriasAQI,
+                    title: {
+                        text: "TVOC Médio (ppb)"
+                    }
+                },
+
+                colors: [
+                    "#0077CC",
+                    "#7C5CAE"
+                ],
+
+                dataLabels: {
+                    enabled: true,
+                    formatter: val =>
+                        `${val.toFixed(2)} ppb`
+                },
+
+                tooltip: {
+                    y: {
+                        formatter: val =>
+                            `${val.toFixed(2)} ppb`
+                    }
+                },
+
+                legend: {
                     show: true,
-                    style: { fontSize: "12px" }
+                    position: "top"
                 }
-            },
+            };
+        }
 
+        const el =
+            document.querySelector(
+                "#grafico-tvoc-aqi"
+            );
 
+        if (chart_tvoc) {
+            chart_tvoc.destroy();
+        }
 
-            colors: cores,
+        chart_tvoc =
+            new ApexCharts(el, options);
 
-            dataLabels: {
-                enabled: true,
-                formatter: val => val.toFixed(2) + " ppb"
-            },
-
-            tooltip: {
-                y: {
-                    formatter: val => val.toFixed(2) + " ppb"
-                }
-            },
-
-            grid: {
-                borderColor: "#eee",
-                padding: { left: 10, right: 10 }
-            }
-        };
-
-        // ============================
-        // RENDERIZAÇÃO
-        // ============================
-
-        const el = document.querySelector("#grafico-tvoc-aqi");
-
-        if (chart_tvoc) chart_tvoc.destroy();
-
-        chart_tvoc = new ApexCharts(el, options);
         chart_tvoc.render();
 
     } catch (err) {
-        console.error("Erro ao carregar gráfico TVOC:", err);
+
+        console.error(
+            "Erro ao carregar gráfico TVOC:",
+            err
+        );
     }
 }
 
 /* ======================================================
-   EVENTO GLOBAL vindo do main.js
+   EVENTOS
 ====================================================== */
-document.addEventListener("datasCarregadas", (e) => {
-    const { minData, maxData } = e.detail;
-    atualizarGraficoTVOC(minData, maxData);
-});
 
-/* ======================================================
-   BOTÃO DO FILTRO
-====================================================== */
-document.getElementById("filtrar").addEventListener("click", () => {
-    atualizarGraficoTVOC(
-        document.getElementById("dataInicio").value,
-        document.getElementById("dataFim").value
+document.addEventListener(
+    "datasCarregadas",
+    (e) => {
+
+        atualizarGraficoTVOC(
+            e.detail.minData,
+            e.detail.maxData
+        );
+    }
+);
+
+document
+    .getElementById("filtrar")
+    .addEventListener(
+        "click",
+        () => {
+
+            atualizarGraficoTVOC(
+                document.getElementById("dataInicio").value,
+                document.getElementById("dataFim").value
+            );
+        }
     );
-});

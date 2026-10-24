@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="ASSETS/IMG/icone_navegador_mabel.png">
+    <title>Sobre as Abelhas</title>
+    <link rel="stylesheet" href="ASSETS/CSS/stylemabel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+    <div class="pagina-container">
+        <div id="transition-overlay"></div>
+        <!-- Cabeçalho -->
+        <section class="inicialFundo">
+            <nav>
+                <ul>
+                    <li><a href="./">HOME</a></li>
+                    <li><a href="mabel">MABEL</a></li>
+                    <li><a href="ptqa">PTQA</a></li>
+                    <li><a href="ptqa-movel">PTQA-MOVEL</a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- Seção principal -->
+        <main>
+            <section class="DASHBOARDMABEL">
+                <img src="ASSETS/IMG/Letreiro_Mabel.png" alt="MABEL DASHBOARD">
+            </section>
+
+            <section class="acesso-rapido fade-in">
+                <div class="cards-navegacao">
+                    <a href="mabel/historia" class="card-nav">
+                        <i class="fas fa-book"></i>
+                        <span>História</span>
+                        <small>Documentação e Origem</small>
+                    </a>
+
+                    <a href="mabel/abelhas" class="card-nav">
+                        <i class="fas fa-archive"></i> <span>Abelhas</span>
+                        <small>A Jataí e Biodiversidade</small>
+                    </a>
+
+                    <a href="mabel/meliponicultura" class="card-nav">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Meliponicultura</span>
+                        <small>Criação e Manejo</small>
+                    </a>
+
+                    <a href="mabel/monitoramento" class="card-nav">
+                        <i class="fas fa-microchip"></i>
+                        <span>Monitoramento</span>
+                        <small>Hardware e Sensores</small>
+                    </a>
+                </div>
+            </section>
+
+            <section class="sobre">
+                <h1>Sobre as abelhas</h1>
+                <p>
+                    A abelha Jataí (<i>Tetragonisca angustula</i>) é uma espécie nativa sem ferrão,
+                    conhecida por ser dócil e inofensiva aos seres humanos.
+                </p>
+                <p>
+                    Ela produz um mel de alta qualidade, muito apreciado por seu sabor e por possuir
+                    propriedades medicinais. Além do mel, também fornece cera, própolis e pólen,
+                    produtos de grande valor ecológico e econômico.
+                </p>
+                <p>
+                    As Jataís são excelentes polinizadoras e desempenham um papel fundamental no
+                    equilíbrio dos ecossistemas.
+                </p>
+                <p>
+                    Sua importância é tão grande que boa parte da alimentação humana depende
+                    diretamente da polinização realizada por abelhas como a Jataí.
+                </p>
+
+                <a id="link" class="btn" href="https://mabel.migueldebarba.com.br/abelhasEmCasa.html" target="_blank">
+                    Saiba mais sobre o projeto
+                </a>
+            </section>
+
+            <!-- Seção destacando recursos do MABEL -->
+            <section class="info-mabel-extra fade-in">
+                <h2>O que é o MABEL?</h2>
+                <p>O MABEL é um sistema de monitoramento inteligente desenvolvido para acompanhar em tempo real o
+                    ambiente
+                    das colmeias, permitindo análises precisas sobre temperatura, umidade e saúde das abelhas.</p>
+                <p>O objetivo do MABEL é fornecer dados confiáveis para apoiar pesquisas, melhorar a produção e garantir
+                    o
+                    bem-estar das abelhas através de tecnologia embarcada.</p>
+            </section>
+
+<section class="recursos-mabel fade-in">
+    <h2>Recursos do MABEL</h2>
+    <p class="descricao-recursos">
+        Acompanhamento das condições ambientais da colmeia.
+    </p>
+
+    <div class="lista-recursos">
+        <div class="item-recurso">
+            <span class="numero-recurso">01</span>
+            <div>
+                <h3>Temperatura</h3>
+                <p>Monitoramento interno, externo e do ninho.</p>
+            </div>
+        </div>
+
+        <div class="item-recurso">
+            <span class="numero-recurso">02</span>
+            <div>
+                <h3>Umidade</h3>
+                <p>Registro da umidade interna e externa.</p>
+            </div>
+        </div>
+
+        <div class="item-recurso">
+            <span class="numero-recurso">03</span>
+            <div>
+                <h3>Plataforma Arduino</h3>
+                <p>Conheça a tecnologia utilizada no sistema.</p>
+                <a href="https://www.mabel.migueldebarba.com.br/arduino.html"
+                   target="_blank" rel="noopener noreferrer">
+                    Explorar plataforma <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+            <!-- Seção de botões -->
+            <section class="botoes">
+                <div class="card fade-in">
+                    <a href="#dashboard">
+                        <img src="ASSETS/IMG/cardMABEL.png" alt="Monitoramento das abelhas">
+                        <h2>Monitoramento das abelhas</h2>
+                        <p>Visualize os dados coletados sobre as colmeias em tempo real, incluindo temperatura, umidade
+                            e
+                            atividade das abelhas.</p>
+                        <span class="tag">Projeto</span>
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card fade-in">
+                    <a href="MONITORAMENTO/">
+                        <img src="ASSETS/IMG/Arduino.png" alt="Como funciona o Arduino">
+                        <h2>Como funciona o Arduino</h2>
+                        <p>Aprenda como sensores e placas Arduino monitoram o ambiente das colmeias de forma
+                            automatizada.
+                        </p>
+                        <span class="tag">Tutorial</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Gráficos -->
+
+            <section class="filtros fade-in">
+
+                <div class="linha">
+                    <label>Início:</label>
+                    <input type="date" id="dataInicio">
+
+                    <label>Fim:</label>
+                    <input type="date" id="dataFim">
+                </div>
+
+                <div class="linha">
+                    <input type="number" id="limiteLeituras" placeholder="Qtd. leituras (ex: 50)">
+                    <button id="filtrar">Filtrar</button>
+                </div>
+
+            </section>
+
+            <section class="dashboard" id="dashboard">
+                <div class="ninho-min-max-group fade-in">
+
+                    <div class="graficos_card">
+                        <div class="card-content-data">
+                            <i class="fas fa-temperature-high ni-icon"></i>
+                            <div class="data-text-area">
+                                <h2>Temperatura Máxima do Ninho</h2>
+                                <p class="ninho-data-value" id="temp-max-value">-- °C</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="graficos_card">
+                        <div class="card-content-data">
+                            <i class="fas fa-temperature-low ni-icon"></i>
+                            <div class="data-text-area">
+                                <h2>Temperatura Mínima do Ninho</h2>
+                                <p class="ninho-data-value" id="temp-min-value">-- °C</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <h2>Temperatura Externa</h2>
+                    <div id="grafico-te" class="grafico"></div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <h2>Temperatura Interna</h2>
+                    <div id="grafico-ti" class="grafico"></div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <h2>Umidade Externa (HE)</h2>
+                    <div id="grafico-he" class="grafico"></div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <h2>Umidade Interna (HI)</h2>
+                    <div id="grafico-hi" class="grafico"></div>
+                </div>
+
+                <div class="graficos_card fade-in">
+                    <h2>Temperatura do Ninho</h2>
+                    <div id="grafico-ninho" class="grafico"></div>
+                </div>
+
+
+                <div class="graficos_card fade-in">
+                    <h2>Grafico Resumo</h2>
+                    <div id="grafico-resumo" class="grafico"></div>
+                </div>
+
+                <div class="graficos_card full-span-card fade-in">
+                    <h2>Grafico Medias Diaria</h2>
+                    <div id="grafico-medias" class="grafico"></div>
+                </div>
+
+                <div class="graficos_card full-span-card fade-in">
+                    <h2>Grafico Medias Mensais</h2>
+                    <div id="grafico-medias-mensais" class="grafico"></div>
+                </div>
+
+
+            </section>
+        </main>
+
+        <!-- Rodapé -->
+        <footer class="rodape fade-in">
+            <div class="rodape-container">
+                <!-- Coluna esquerda -->
+                <div class="rodape-esquerda">
+                    <div class="if">
+                        <img src="ASSETS/IMG/IFSC LOGO.png" alt="Logo IFSC" class="logo-footer">
+
+                        <p class="titulo-ifsc">
+                            Instituto Federal de Santa Catarina<br>
+                            Câmpus Chapecó — 2026.1
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Linha divisória -->
+                <div class="rodape-divisor"></div>
+
+                <!-- Coluna direita -->
+                <div class="rodape-direita">
+                    <p class="titulo-projeto">
+                        Portal de Integração MABEL & PTQA<br>
+                        Desenvolvido na disciplina <strong>Oficina de Integração 3</strong><br>
+                        IFSC - Câmpus Chapecó • 2026.1
+                    </p>
+
+                    <div class="links-rodape">
+                        <a href="https://github.com/Malagutt1/EcoInsight-Integration-Platform" class="repo"
+                            target="_blank">
+                            <img src="ASSETS/IMG/git.png" alt="GitHub"> Repositório
+                        </a>
+                        <a href="http://apexcharts.com/" class="api" target="_blank">
+                            <img src="ASSETS/IMG/apexchart.png" alt="Biblioteca"> Biblioteca de Gráficos
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="linha-final">
+
+            <p class="copy">
+                © 2026 — Instituto Federal de Santa Catarina — Câmpus Chapecó · Oficina de Integração 3
+            </p>
+        </footer>
+        <script type="module" src="MODULES/MABEL/main.js"></script>
+        <script src="ASSETS/JS/mabel.js"></script>
+    </div>
+</body>
+
+</html>
